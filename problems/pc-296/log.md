@@ -61,7 +61,8 @@ Times are Europe/Berlin.
   C = I(A;C|B) + I(B;C|A) + I(A;B|D) and G = I(C;AB) − I(C;D),
   **C − G = Ingleton(AB;CD)** exactly. So G/C = 1 − Ingleton/C, and G/C > 1 iff Ingleton is
   violated. Consequence: for ≤ 5-qubit pure states (no Ingleton violation) G/C ≤ 1. Measured max at
-  (2,2,2,2,2) and (3,3,3,3,3) (4 restarts each): 1.0000 — consistent.
+  (2,2,2,2,2) (4 restarts): 1.0000 — consistent. (At (3,3,3,3,3) the same short run also gave 1.0000,
+  but that is not a qubit case; a longer run later found G/C = 224 there, see below.)
   LW Conjecture 6 with equal weights κ is equivalent to Ingleton + (κ − 1)·C ≥ 0.
 - At (2,2,2,2,4) the ratio G/C is large and keeps growing as C → 0 (objective G/(C + δ), δ swept);
   best states re-verified in 50-digit arithmetic (min SSA/WM row ≥ 0 in all cases):
@@ -89,21 +90,22 @@ Times are Europe/Berlin.
 
 60 restarts per objective; value = functional / ΣS, positive = violation.
 
-| dims | Zhang–Yeung (max) | BCWW (4.6) (max) |
-|---|---|---|
-| (2,2,2,2,4) | −1.2e-6 | **+0.00619** |
-| (2,2,2,2,8) | −4.0e-7 | **+0.00616** |
-| (3,3,3,3,3) | −2.2e-6 | **+0.00593** |
-| (3,3,3,3,9) | −4.6e-4 | −5.3e-5 (optimizer stuck) |
+| dims | BCWW (4.6) (max) |
+|---|---|
+| (2,2,2,2,4) | **+0.00619** |
+| (2,2,2,2,8) | **+0.00616** |
+| (3,3,3,3,3) | **+0.00593** |
+| (3,3,3,3,9) | −5.3e-5 (optimizer stuck) |
 
-- Zhang–Yeung: no violation (max ≈ 0 from below), in line with Cadney–Linden–Winter 2012.
+- (The Zhang–Yeung values of this sweep were under-converged and are replaced by the converged
+  sweep in "Zhang–Yeung block" below: no violation.)
 - **BCWW candidate (4.6) is violated.** Re-checked in 50-digit arithmetic: at (2,2,2,2,4) the
   (4.6) left side is +0.08475 nats with all SSA/WM slacks ≥ 5e-6; at (3,3,3,3,3) +0.07611 nats.
   Formula and sign convention checked against the paper itself (arXiv:1507.05650, Sec. 4, ineq. (4.6),
   "≤ 0", 4-party entropies with E the purifier) — matches our transcription.
 - The violating states have Ingleton ≈ −0.09, which suggested a classical mechanism. `code/classical_check.py`:
-  classical distributions (diagonal states) on {0,1}^4 reach (4.6)/ΣS = 0.00599, on {0,1,2}^4 0.00599 —
-  the same as the quantum optimum. So (4.6) fails already classically.
+  classical distributions (diagonal states) on {0,1}^4 reach (4.6)/ΣS = 0.005989, on {0,1,2}^4
+  0.005986 — slightly below the quantum optimum 0.00619. So (4.6) fails already classically.
 - **Exact counterexample** (`code/exact_counterexample.py`, sympy): the uniform distribution on the
   five atoms (A,B,C,D) ∈ {0000, 0001, 0010, 0100, 1011} — i.e. the diagonal 4-qubit state
   ρ = (1/5)Σ|a⟩⟨a| — gives (4.6) LHS = (9 ln 3 − 14 ln 2)/5 = (1/5)·ln(19683/16384) ≈ +0.036690 > 0.
@@ -122,9 +124,8 @@ Times are Europe/Berlin.
 | (3,3,3,3,9) | 425.6 | 4.0e-9 |
 
 Same behaviour in every dimension where Ingleton can be violated (the value is limited by δ).
-Distance to rays I/II: best (2,2,2,2,8/16) 1/7 and 1/14, (3,3,3,3,3) 0.1265 and 0.0699,
-(3,3,3,3,9) 0.1429 and 0.0721 — all worse than the stabilizer (Ingleton-cone) baseline from
-`code/lp_baseline.py`: 1/9 for ray I, 1/17 for ray II. No progress toward the rays at these sizes.
+(The distance-to-ray numbers of this sweep were under-converged; the converged values are in the
+"Zhang–Yeung block, hour 1" section below.)
 
 ### Linden–Winter Conjecture 6 is false — explicit counterexample (20:40–20:55)
 
@@ -148,8 +149,8 @@ Distance to rays I/II: best (2,2,2,2,8/16) 1/7 and 1/14, (3,3,3,3,3) 0.1265 and 
   Exact values: ε = 10^−2, 10^−3, 10^−4 give G/C = 25.50, 250.50, 2500.50.
 - Conjecture 6 (LW 2005, Sec. 6, checked in the paper): "there exist positive constants κ1, κ2, κ3
   such that for all quadripartite states κ1 I(A;C|B) + κ2 I(C;B|A) + κ3 I(A;B|D) + [I(C;D) − I(C;AB)] ≥ 0".
-  On the family above the left side is 4(κ1 + κ2)ε³ − 2ε² + O(ε³), negative for small ε, for every
-  choice of κ1, κ2, κ3. The family consists of classical distributions, i.e. diagonal 4-qubit
+  On the family above the left side is −2ε² + 4(κ1 + κ2 − 1)ε³ + O(ε⁴) (O-constant depending on κ),
+  negative for small ε, for every real choice of κ1, κ2, κ3. The family consists of classical distributions, i.e. diagonal 4-qubit
   density matrices, which are quadripartite quantum states. **So Conjecture 6 is false.**
 - Consistency with our numerics: the family has G ∝ C^{2/3}; the optimizer found G ≈ C^{0.70}.
 - Consequence for PC-296: the route "prove Conjecture 6 ⇒ Γ̄_4 ≠ Σ_4" is closed. Majenz's quantum
@@ -174,7 +175,8 @@ Distance to rays I/II: best (2,2,2,2,8/16) 1/7 and 1/14, (3,3,3,3,3) 0.1265 and 
 - New exact facts while writing up:
   - LHS of (4.6) = −Ingleton(AB;CD) − I(C;D|B) (coefficient check), so (4.6) ⇔
     Ingleton(AB;CD) + I(C;D|B) ≥ 0.
-  - Max of the (4.6) LHS over Σ_4 ∩ Ingleton cone (ΣS = 1) is 0 (LP); over Σ_4 it is 1/23.
+  - Max of the (4.6) LHS (ΣS = 1) is 0 over Σ_4 with the six A,B,C,D Ingleton instances and over
+    Σ_4 with all 30 purified instances (the stabilizer cone); over Σ_4 it is 1/23 (LP).
   - In the five-atom counterexample I(C;D|B) = 0 and Ingleton(AB;CD) = −(1/5)ln(3^9/2^14) exactly.
   - Sample exact check of Result 1: κ1 = κ2 = κ3 = 100, ε = 1/1000 gives Conjecture-6 LHS = −1.204e-6.
 - Wrote `RESULTS.md` (polished note with statements, proofs, citations and reproduction commands).
@@ -240,3 +242,25 @@ maximum with full digits; verify anything > 1 + 1e-6 in 50 digits; update README
   (equality cases), so ZY is saturated but never exceeded. No candidate to verify.
 - RESULTS.md: replaced the under-converged ray paragraph with the converged numbers and the ZY
   result, marked as numerical side results outside the claim of #68. README updated to match.
+
+### Independent review and fixes (22:40–23:10)
+
+- A separate reviewer agent (no access to how the work was produced) re-ran all scripts, re-derived
+  both identities and both families with its own code, read every cited source (all reachable) and
+  confirmed every quote. Verdict: not OK to freeze until one blocker was fixed; all numbers survive.
+- Blocker (fixed): RESULTS.md called Σ_4 ∩ {six A,B,C,D Ingleton instances} "the stabilizer cone".
+  Wrong: LMRW Theorem 13 needs the Ingleton inequality "and all its permutations" — 30 instances in
+  the purified 5-party picture; the six-instance cone has extreme rays whose S_5 images violate
+  Ingleton. `code/lp_baseline.py` now computes both; the numbers are unchanged (ray I 1/9, ray II
+  1/17, max of (4.6) = 0 on both cones). Verified the ray-I minimizer (2,2,1,1,2,…,2,1) is an S_5
+  image of LMRW's ray 0 (realized by their stabilizer state ψ0; LMRW Table 1 read via WebFetch).
+- Other fixes: S_5-orbit remark removed from the novelty claim (LMRW already list rays up to
+  permutation); KMMN25 hedge removed (Corollary 1 confirmed by the reviewer); asymptotics written
+  as −2ε² + 4(κ1+κ2−1)ε³ + O(ε⁴), valid for any real κ; "equivalently" for Majenz changed to "in
+  particular"; LW Theorem 1 described as the quantum analogue of (I4′); classical (4.6) optimum
+  corrected to 0.00599 (quantum 0.00619); side facts relabelled S1–S3; (S3) now shows the
+  5-party → 4-party conversion and that S(CD) = 4 is the only single-entry change of the printed
+  row giving an extreme ray (checked); restart counts and the stuck ray-II run stated; reproduction
+  block completed (lp_baseline.py, classical_lw.py, pycddlib >= 3); search.py docstring corrected
+  (basic_min is recorded, not enforced; all objectives listed). Additional exact sample:
+  κ = 10⁴, ε = 10⁻⁷ gives Conjecture-6 LHS = −1.992e−14 (checked).

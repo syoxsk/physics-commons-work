@@ -1,14 +1,21 @@
 """Optimize 5-party pure states for entropy-vector objectives (PC-296, Step B).
 
 Objectives (all functions of the 4-party entropy vector s, maximized):
-  ingleton : -Ingleton(s) / sum(s)                (> 0 means Ingleton violated)
-  lw       : LW_GAIN(s) / (LW_CONSTRAINTS(s) + delta)   Linden-Winter trade-off ratio
-  cosI/cosII : cosine of the angle between s and ray I / ray II
-  zy       : ZhangYeung(s) / sum(s)               (> 0 would violate quantum Zhang-Yeung)
-  bcww46   : BCWW(4.6)(s) / sum(s)                 (> 0 would violate the candidate (4.6))
+  ingleton   : -Ingleton(s) / sum(s)                       (> 0 means Ingleton violated)
+  lw         : LW_GAIN(s) / (LW_CONSTRAINTS(s) + delta)     Linden-Winter trade-off ratio
+  cosI/cosII : cosine of the angle between s and ray I / ray II (not informative; kept for the log)
+  rayI/rayII : minus the distance to the ray (summed slack of the SSA/WM rows tight on the ray / sum(s))
+  zy         : ZhangYeung(s) / sum(s)                       (> 0 would violate quantum Zhang-Yeung)
+  zyratio    : 2I(C;D) / [I(A;B)+I(A;CD)+3I(C;D|A)+I(C;D|B)+delta]  (> 1 would violate Zhang-Yeung)
+  bcww46     : BCWW(4.6)(s) / sum(s)                        (> 0 violates the candidate (4.6))
 
 Usage: python3 search.py OBJ d_A d_B d_C d_D d_E RESTARTS SEED OUT.json [maxiter]
-Every evaluated optimum is also checked against all 150 SSA/WM rows (must be >= -1e-9).
+Environment: LW_DELTA (delta, default 1e-9); INIT_FROM (result json with the same dims) and
+INIT_NOISE for structured starting points.
+For every optimum the minimum over all 150 SSA/WM rows is recorded as "basic_min" (it is reported,
+not enforced; values below about -1e-9 would indicate a numerical problem).
+L-BFGS-B tolerances: ftol 1e-16, gtol 1e-11 (since 2026-12-02 21:40; earlier runs used scipy's
+defaults and are under-converged, see log.md).
 """
 import json
 import sys

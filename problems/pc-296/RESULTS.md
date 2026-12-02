@@ -12,18 +12,18 @@ whether the two Linden–Winter rays I and II (and their symmetry images) can be
 
 1. **Linden–Winter Conjecture 6 is false.** It already fails for classical distributions (diagonal
    4-qubit states). The counterexample is the binary family of Kaced and Romashchenko [KR13, Claim 4],
-   relabelled. So the Linden–Winter and Majenz constrained inequalities are *essentially
-   conditional* in the sense of [KR13]: no Lagrange multipliers turn them into unconditional ones.
+   relabelled. So the Linden–Winter constrained inequality is *essentially conditional* in the
+   sense of [KR13] (no Lagrange multipliers turn it into an unconditional one), and in particular
+   so is Majenz's.
 2. **The candidate inequality (4.6) of Bao, Cao, Walter and Wang [BCWW15] is false.** An explicit
    counterexample is a uniform distribution on five atoms of {0,1}^4, certified by 3^9 > 2^14.
-3. Side facts: (b) the LW constraint set contains the constraints of the conditional Ingleton
-   inequality (I4′) of Matúš / Kaced–Romashchenko; (c) the LW conclusion differs from Ingleton only
-   by the constraint terms (exact identity below); (e) Family 7 in [BCWW15, Table 1] is misprinted.
-   We also reproduced the 76 extreme rays of Σ_4 and found that LW's "8 classes" are orbits under
-   permutations of all five parties (including the purifier).
+3. Side facts: (S1) the LW conclusion differs from Ingleton only by the constraint terms (exact
+   identity below); (S2) the LW constraint set contains the constraints of the conditional Ingleton
+   inequality (I4′) of Matúš / Kaced–Romashchenko; (S3) Family 7 in [BCWW15, Table 1] is misprinted.
 
-A targeted literature search (December 2026) found none of these statements in print. Result 1 is
-a direct consequence of [KR13]; we claim only the observation, not the construction.
+A targeted literature search (December 2026) found none of the statements 1, 2, S1–S3 in print.
+Result 1 is a direct consequence of [KR13]; we claim only the observation, not the construction.
+We also reproduced the known enumeration of the 76 extreme rays of Σ_4 (no novelty claimed).
 
 ## Notation
 
@@ -37,7 +37,7 @@ ln 2 and changes no sign). For a four-party state on A, B, C, D:
 
 LW's constrained inequality [LW05, Theorem 1]: if C = 0 then G ≤ 0.
 
-## (c) An exact identity
+## (S1) An exact identity
 
 **Lemma.** For every four-party state (quantum or classical), C − G = Ing(AB;CD).
 
@@ -46,18 +46,18 @@ S(AB) + S(AC) + S(BC) + S(AD) + S(BD) − S(ABC) − S(ABD) − S(CD) − S(A) �
 
 Hence G/C = 1 − Ing/C, LW's Theorem 1 says "C = 0 ⇒ Ing(AB;CD) ≥ 0", and LW's Conjecture 6 with
 equal weights κ is equivalent to Ing(AB;CD) + (κ − 1)·C ≥ 0. Since pure states of at most five
-qubits never violate Ingleton [KMMN25, Cor. 1, as reported], G ≤ C for all of them; our optimizer
-reproduces this (max G/C = 1.0000 at local dimensions (2,2,2,2,2)).
+qubits never violate Ingleton [KMMN25, Cor. 1], G ≤ C for all of them; our optimizer reproduces
+this (max G/C = 1.0000 at local dimensions (2,2,2,2,2)).
 
-## (b) Relation to the conditional Ingleton inequality (I4′)
+## (S2) Relation to the conditional Ingleton inequality (I4′)
 
 KR write (I4′) as I(A′:D′|C′) = I(A′:C′|D′) = 0 ⇒ □_{A′B′,C′D′} ≥ 0, with
 □_{A′B′,C′D′} = I(C′:D′|A′) + I(C′:D′|B′) + I(A′:B′) − I(C′:D′) [KR13]. Under the relabelling
 A = C′, B = D′, C = A′, D = B′ this reads: I(A;C|B) = I(B;C|A) = 0 ⇒ Ing(AB;CD) ≥ 0. So the
 first two LW constraints are exactly the (I4′) constraints, and by the Lemma the LW conclusion is
 Ingleton. Majenz's inequality [Maj18, Theorem 2.9] (I(A:C|B) = I(B:C|A) = 0 ⇒ I(C:AB) ≤ I(C:D) +
-I(A:B|D)) is, by the Lemma, exactly the quantum version of (I4′), and LW's Theorem 1 is (I4′) with
-the extra constraint I(A;B|D) = 0.
+I(A:B|D)) is, by the Lemma, exactly the quantum version of (I4′), and LW's Theorem 1 is the
+quantum analogue of (I4′) with the extra constraint I(A;B|D) = 0.
 
 ## Result 1: Linden–Winter Conjecture 6 is false
 
@@ -89,11 +89,13 @@ As a quantum state this is ρ_ε = Σ_x p_ε(x) |x⟩⟨x| on four qubits.
 These agree with KR's statements I(A:C|D) = I(A:D|C) = Θ(ε³) and □ = −(2/ln 2)ε² + O(ε³) bits
 [KR13], which KR use to show "Inequalities (I1–I6) and (I4′–I5′) are essentially conditional".
 
-**Consequence.** For any positive κ1, κ2, κ3 the left side of Conjecture 6 equals
-4(κ1 + κ2)ε³ − 2ε² + O(ε³), which is negative for all small enough ε. Example (exact evaluation):
-κ1 = κ2 = κ3 = 100, ε = 1/1000 gives −1.204·10⁻⁶. Diagonal density matrices are quadripartite
-quantum states, so Conjecture 6 is false. Equivalently, the LW and Majenz constrained inequalities
-admit no unconditional extension with multipliers, already on diagonal states.
+**Consequence.** For any real κ1, κ2, κ3 (positive or not; Majenz's Conjecture 2.8 only says
+"constants") the left side of Conjecture 6 equals −2ε² + 4(κ1 + κ2 − 1)ε³ + O(ε⁴), with the
+O-constant depending on κ, so it is negative for all small enough ε. Exact evaluations:
+κ1 = κ2 = κ3 = 100, ε = 10⁻³ gives −1.204·10⁻⁶; κ = 10⁴, ε = 10⁻⁷ gives −1.99·10⁻¹⁴. Diagonal
+density matrices are quadripartite quantum states, so Conjecture 6 is false. Equivalently, the LW
+constrained inequality admits no unconditional extension with multipliers, already on diagonal
+states; in particular neither does Majenz's (which has fewer constraints).
 
 **What this does not settle.** The family tends to a point with C = G = 0, not to a point with
 C = 0 and G > 0. It says nothing about whether rays I and II lie in Γ̄_4; it only removes
@@ -128,30 +130,37 @@ The certificate is the integer inequality 3⁹ = 19683 > 2¹⁴ = 16384.
 
 so (4.6) is equivalent to Ing(AB;CD) + I(C;D|B) ≥ 0. Consequences:
 
-- (4.6) holds on all of Σ_4 ∩ {all six Ingleton inequalities}, which is the four-party stabilizer
-  cone [LMRW13]: the maximum of the LHS there is 0 (linear program). So every violation needs an
-  Ingleton violation, and stabilizer states can never violate (4.6).
+- (4.6) holds on all of Σ_4 ∩ {the six Ingleton instances on A, B, C, D}: the maximum of the LHS
+  there is 0 (linear program, `code/lp_baseline.py`). So every violation needs an Ingleton
+  violation. This cone contains the four-party stabilizer cone, which LMRW characterize by the
+  Ingleton inequality "and all its permutations" [LMRW13, Theorem 13] — in the purified 5-party
+  picture 30 instances; the maximum is also 0 there. Hence stabilizer states never violate (4.6).
 - It fails whenever Ing(AB;CD) < 0 while I(C;D|B) = 0. The five-atom example is exactly such a
   point: I(C;D|B) = 0 and Ing(AB;CD) = −(1/5)·ln(3⁹/2¹⁴) (both exact).
-- Over all of Σ_4 (normalized to ΣS = 1) the LHS can reach 1/23 ≈ 0.0435; numerically optimized
-  classical and quantum states reach (4.6)/ΣS ≈ 0.0062 (LHS +0.0847 nats at local dimensions
-  (2,2,2,2,4), Ingleton ≈ −0.093, checked in 50-digit arithmetic).
+- Over all of Σ_4 (normalized to ΣS = 1) the LHS can reach 1/23 ≈ 0.0435. Numerically optimized
+  quantum states reach (4.6)/ΣS ≈ 0.00619 (LHS +0.0847 nats at local dimensions (2,2,2,2,4),
+  Ingleton ≈ −0.093, checked in 50-digit arithmetic); optimized classical distributions reach
+  0.00599 ({0,1}^4) and 0.00599 ({0,1,2}^4).
 
 Since classical distributions are quantum states, (4.6) is valid for neither.
 
-## (e) A misprint in [BCWW15, Table 1]
+## (S3) A misprint in [BCWW15, Table 1]
 
 In the five-party coordinates A B C D E AB AC AD AE BC BD BE CD CE DE, Family 7 is printed as
-3 3 2 2 2 4 3 3 3 3 3 3 3 4 4, i.e. S(CD) = 3. LW's ray I has S(CD) = 4 [LW05]. Our exact
-enumeration of Σ_4 (`code/enumerate_rays.py`) shows that the vector with S(CD) = 4 is an extreme
-ray of Σ_4, while the printed vector with S(CD) = 3 lies in Σ_4 but is not an extreme ray. So
-Family 7 should read S(CD) = 4.
+3 3 2 2 2 4 3 3 3 3 3 3 3 4 4, i.e. S(CD) = 3. For a pure 5-party state S(E) = S(ABCD),
+S(AE) = S(BCD), S(BE) = S(ACD), S(CE) = S(ABD), S(DE) = S(ABC), so in four-party coordinates the row
+is LW's ray I except for S(CD); LW's ray I has S(CD) = 4 [LW05]. Our exact enumeration of Σ_4
+(`code/enumerate_rays.py`) shows that the vector with S(CD) = 4 is an extreme ray of Σ_4, while the
+printed vector with S(CD) = 3 lies in Σ_4 but is not an extreme ray. Among all single-entry changes
+of the printed row (entries 0–8), S(CD) = 4 is the only one that gives an extreme ray. So Family 7
+should read S(CD) = 4.
 
 ## Extreme rays of Σ_4
 
 Exact enumeration with cddlib (rational arithmetic): Σ_4 has 76 extreme rays, in 16 orbits under
 permutations of A, B, C, D and in 8 orbits under permutations of A, B, C, D and the purifier E.
-The latter matches LW's count of 76 extremal rays in 8 symmetry classes [LW05, Sec. 4]. Rays I and II lie in orbits
+The latter matches LW's count of 76 extremal rays in 8 symmetry classes [LW05, Sec. 4] (LMRW
+likewise list their rays up to permutation of all five parties). Rays I and II lie in orbits
 of 10 and 30 rays, so the two open classes contain 40 of the 76 rays; the six classes realized by
 stabilizer states [LMRW13] contain 36. Since Γ̄_4 is invariant under all five-party permutations,
 Γ̄_4 = Σ_4 if and only if rays I and II themselves are approachable.
@@ -159,14 +168,17 @@ stabilizer states [LMRW13] contain 36. Since Γ̄_4 is invariant under all five-
 ## Rays I and II themselves (open; numerical side results, not part of the claim)
 
 Two numerical probes, both with converged L-BFGS-B runs (ftol 1e-16, gtol 1e-11) over 5-party
-pure states and many random restarts:
+pure states (8–30 random restarts per run, see log):
 
 - **Distance to the rays.** Measured as the summed slack of the SSA/WM rows tight on the ray,
-  divided by ΣS (0 exactly on the ray). Stabilizer states reach 1/9 for ray I and 1/17 for ray II
-  (linear program over Σ_4 with all Ingleton inequalities, `code/lp_baseline.py`). Best found:
-  ray I 1/7 at (2,2,2,2,4) and (2,2,2,2,16), 0.1265 at (3,3,3,3,3) and (3,3,3,3,9), and exactly
-  1/9 at (4,4,4,4,4) — the stabilizer value, never below it; ray II 1/14 at most sizes, 0.0699 at
-  (3,3,3,3,3), never reaching 1/17.
+  divided by ΣS (0 exactly on the ray). Over the stabilizer cone (Σ_4 with all 30 Ingleton
+  instances, linear program, `code/lp_baseline.py`) the minimum is 1/9 for ray I and 1/17 for
+  ray II; for ray I it is attained at (2,2,1,1,2,2,2,2,2,2,2,2,2,2,1), an image of LMRW's ray 0,
+  which is realized by their stabilizer state ψ0 [LMRW13, Table 1]. Best found by the optimizer
+  (16 restarts per run): ray I 1/7 at (2,2,2,2,4) and (2,2,2,2,16), 0.1265 at (3,3,3,3,3) and
+  (3,3,3,3,9), and exactly 1/9 at (4,4,4,4,4) — the stabilizer value, never below it; ray II 1/14 at
+  (2,2,2,2,4), (2,2,2,2,16) and (4,4,4,4,4), 0.0699 at (3,3,3,3,3), 0.1111 at (3,3,3,3,9) (stuck),
+  never reaching 1/17.
 - **Zhang–Yeung.** Both rays violate the classical Zhang–Yeung inequality
   2I(C;D) ≤ I(A;B) + I(A;CD) + 3I(C;D|A) + I(C;D|B) (in some labelling), so approaching them
   requires quantum states that violate it — an open question. Maximizing the ratio
@@ -182,12 +194,15 @@ it in larger dimensions.
 ## Reproduction
 
 ```
-pip install pycddlib sympy mpmath scipy numpy   # pycddlib needs cddlib and gmp (Ubuntu: libcdd-dev libgmp-dev)
-python3 code/enumerate_rays.py 4         # extreme rays and orbits of Sigma_4
-python3 code/kr_family.py                # Result 1 (exact)
-python3 code/exact_counterexample.py     # Result 2 (exact)
-python3 code/classical_check.py          # (4.6) on classical distributions
-python3 code/search.py lw 2 2 2 2 4 40 5 out.json && python3 code/verify_mp.py out.json   # numerics
+pip install "pycddlib>=3" sympy mpmath scipy numpy   # pycddlib 3.x API; needs cddlib and gmp (Ubuntu: libcdd-dev libgmp-dev)
+cd code
+python3 enumerate_rays.py 4              # extreme rays and orbits of Sigma_4
+python3 kr_family.py                     # Result 1 (exact)
+python3 exact_counterexample.py          # Result 2 (exact)
+python3 lp_baseline.py                   # 1/9, 1/17 baselines; (4.6) maxima 0 and 1/23
+python3 classical_check.py               # (4.6) on classical distributions
+python3 classical_lw.py 2 30 1e-9        # LW ratio for classical distributions
+python3 search.py lw 2 2 2 2 4 40 5 out.json && python3 verify_mp.py out.json   # numerics
 ```
 
 The full work log, including all runs and two corrected mistakes, is in [log.md](log.md).
@@ -198,13 +213,12 @@ The full work log, including all runs and two corrected mistakes, is in [log.md]
   of matter", JHEP 09 (2015) 203, arXiv:1507.05650 (v2), Sec. 4, eq. (4.6), Table 1.
 - [ILW08] B. Ibinson, N. Linden, A. Winter, "Robustness of quantum Markov chains", Commun. Math.
   Phys. 277 (2008) 289–304, arXiv:quant-ph/0611057, Sec. VII.
-- [KMMN25] Khumalo, Mehta, Munizzi, Narang, arXiv:2511.16724, Corollary 1 (as reported by our
-  literature search; not opened by us).
+- [KMMN25] Khumalo, Mehta, Munizzi, Narang, arXiv:2511.16724, Corollary 1.
 - [KR13] T. Kaced, A. Romashchenko, "Conditional information inequalities for entropic and almost
   entropic points", IEEE Trans. Inf. Theory 59(11) (2013) 7149–7167, arXiv:1207.5742,
   (I4′), Theorem 3, Claim 4.
 - [LMRW13] N. Linden, F. Matúš, M. B. Ruskai, A. Winter, "The quantum entropy cone of stabiliser
-  states", TQC 2013, arXiv:1302.5453.
+  states", TQC 2013, arXiv:1302.5453, Theorem 13, Table 1.
 - [LW05] N. Linden, A. Winter, "A new inequality for the von Neumann entropy", Commun. Math. Phys.
   259 (2005) 129–138, arXiv:quant-ph/0406162, Theorem 1, Sec. 4, Conjecture 6.
 - [Maj18] C. Majenz, PhD thesis, arXiv:1810.10436, Conjecture 2.8, Theorem 2.9.
