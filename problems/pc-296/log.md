@@ -37,3 +37,53 @@ Times are Europe/Berlin.
   NOT an extreme ray — LW's version is correct. (We have not yet opened BCWW ourselves.)
 - Both rays: I(A;C|B) = I(B;C|A) = I(A;B|D) = 0, I(C;D) = 0, I(C;AB) = 2, Ingleton = −2
   (computed from the vectors).
+
+### Step B — entropy code and checks (20:30–21:05)
+
+- `code/qentropy.py`: entropy vectors of 5-party pure states (A,B,C,D + purifier E; every 4-party
+  mixed state arises this way), analytic gradients; `code/search.py`: L-BFGS-B over states with
+  random restarts; `code/verify_mp.py`: recomputes a stored optimum with 50-digit arithmetic (mpmath).
+- Code checks:
+  - analytic vs finite-difference gradient: max relative error 6e-10 (2,2,2,2,2) and 1.4e-9 (2,3,2,3,4);
+  - 5-qubit GHZ gives all 15 entropies = ln 2 (exact up to 1e-12);
+  - 800 random states at four dimension choices: no SSA/WM row negative (theorems);
+  - prediction (theorem, Khumalo et al. 2025 as reported): no Ingleton violation for 5-qubit pure
+    states. Measured: max of −Ingleton/ΣS over 40 optimized restarts at (2,2,2,2,2) = −5e-9, i.e. none. ✓
+  - prediction: diagonal ("classical") states with a 4-dimensional purifier can violate Ingleton, so
+    a violation must be found at (2,2,2,2,4). Measured: Ingleton = −0.117 nats (−Ing/ΣS = 0.0077). ✓
+- On all 76 extreme rays: the BCWW candidate (4.6) (as transcribed in the report) is ≤ 0 on the 36
+  realized rays and positive (+2) on some rays of both open classes, as the report says; the same
+  holds for the Zhang–Yeung functional and for Ingleton (−2).
+
+### Step B — Linden–Winter trade-off (21:05–21:40)
+
+- Identity (found after seeing the first runs, then checked symbolically): with
+  C = I(A;C|B) + I(B;C|A) + I(A;B|D) and G = I(C;AB) − I(C;D),
+  **C − G = Ingleton(AB;CD)** exactly. So G/C = 1 − Ingleton/C, and G/C > 1 iff Ingleton is
+  violated. Consequence: for ≤ 5-qubit pure states (no Ingleton violation) G/C ≤ 1. Measured max at
+  (2,2,2,2,2) and (3,3,3,3,3) (4 restarts each): 1.0000 — consistent.
+  LW Conjecture 6 with equal weights κ is equivalent to Ingleton + (κ − 1)·C ≥ 0.
+- At (2,2,2,2,4) the ratio G/C is large and keeps growing as C → 0 (objective G/(C + δ), δ swept);
+  best states re-verified in 50-digit arithmetic (min SSA/WM row ≥ 0 in all cases):
+
+  | δ | C | G | G/C (50 digits) |
+  |---|---|---|---|
+  | 1e-7 | 1.994e-7 | 2.041e-5 | 102.4 |
+  | 1e-9 | 2.072e-9 | 9.521e-7 | 459.6 |
+  | 1e-11 | 2.068e-10 | 1.661e-7 | 803.1 |
+  | 1e-13 | 3.116e-10 | 2.168e-7 | 695.9 (optimizer no longer improves; precision limit) |
+
+  Empirically G ≈ C^0.70, so G/C ≈ C^−0.30 over three decades of C. If this continues, G/C is
+  unbounded and LW Conjecture 6 is false for every choice of κ1, κ2, κ3 (since G ≤ κ_max·C would be
+  needed). This is numerical evidence, NOT a proof; a proof needs an explicit family of states.
+- Structure of the optimal states: all near one point s0 = ln2·(1,1,1,1, 1,2,1, 2,1, 2, 2,1,2,2, 1)
+  where C = G = Ingleton = 0 (A, B, D GHZ-like correlated, C correlated only with ABD jointly);
+  reduced spectra have small eigenvalues ~4e-4 (ε² with ε ≈ 0.02). Mechanism suggested by this:
+  near s0 Ingleton decreases about linearly in the perturbation while C grows faster.
+  Note this concerns the conjecture, not rays I/II: the states approach s0 (C = G = 0), not a
+  point with C = 0 and G > 0.
+- Classical comparison (Boege, arXiv:2204.03971, via WebFetch summary, to be read directly): for
+  random variables the constraint I(A;C|B) = 0 alone already implies Ingleton, and not "essentially
+  conditionally" — so classically G/C is bounded. The growth above is a quantum effect.
+- Literature status of Conjecture 6 (from the report): open; Majenz 2018 calls his inequality a step
+  towards proving it. No refutation found yet.
