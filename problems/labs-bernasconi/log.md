@@ -68,8 +68,8 @@ Times are Europe/Berlin.
   the population converges, so more time with this exact method will not close the gap to F = 7.
 - Official checker on the prod_skew sequence (now in `submission/sequences.json`, output in
   `check_output.txt`): valid, level A, E = 23527, F = 277729/47054 ≈ 5.902, milestone L0.
-- Prediction failed: from the scoring table in `task.md` (L0 points = min(10, 20(F−1)/9)) I
-  predicted 10 points; the checker reported 16.341154 (= 1153375/70581). Cause: `tests/check.py`
-  scores differently from `task.md` — L0 = (20/6)(F−1) without cap, L1 = 20 + 10(F−7)/(F_R−7),
-  L2 = 30, L3 = 30 + 70(R−E)/(R−T). The milestone definitions agree; only the points differ.
-  This is a discrepancy in the task package, worth reporting to the maintainers.
+- Points: `tests/check.py` prints a raw score on its own scale (here 16.341154 = 1153375/70581);
+  the judge (`tests/judge.py`, `anchor_points`) maps raw 0/30/100 to points 0/20/100 linearly and caps
+  by milestone (L0 10, L1 15, L2 20, L3 50, L4 100). For L0 that gives (20/9)(F−1), exactly the
+  `task.md` table. Judged points for this sequence: 16.341154 × 2/3 = 10.894 → capped at 10, as
+  predicted from `task.md`. Checker, judge and `task.md` are consistent.
