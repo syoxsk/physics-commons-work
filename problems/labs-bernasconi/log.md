@@ -73,3 +73,19 @@ Times are Europe/Berlin.
   by milestone (L0 10, L1 15, L2 20, L3 50, L4 100). For L0 that gives (20/9)(F−1), exactly the
   `task.md` table. Judged points for this sequence: 16.341154 × 2/3 = 10.894 → capped at 10, as
   predicted from `task.md`. Checker, judge and `task.md` are consistent.
+
+- 14:30 Added the bandit layer to `code/labs.c` (`-bandit b`): arm = fixed values of the first b
+  variables of a skew-symmetric sequence (s_0 = +1 by the sign symmetry E(−s) = E(s)), 2^(b−1) arms
+  covering the whole skew space; each pull = one self-avoiding walk from a random start in the arm;
+  arm choice by Gaussian Thompson sampling on the walks' best energies (pooled variance).
+  Our idea "maps from our own runs"; arXiv:2607.09688 describes Thompson sampling over partitions
+  in its abstract — implementation and partition scheme are ours. Re-verified incremental energy: ok.
+
+### Plan for the 2-hour block (written before the runs)
+
+- Hour 1: two independent bandit runs, n = 527, b = 7 (64 arms), walk 20000, 3300 s, seeds 11 and 12.
+- Hour 2: decided after hour 1 (refine the top pools, or continue the bandit).
+- Stopping rule, fixed in advance: fit E_best(t) = a − b·ln t by least squares to the improvement
+  points (t in seconds) of the better run; extrapolate t* = exp((a − 19837)/b), the time to reach
+  F = 7. If t* is longer than the remaining budget, stop Problem 19 after this block and move to
+  PC-296 unless the owner grants more compute.

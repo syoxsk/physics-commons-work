@@ -28,8 +28,9 @@
 #include <string.h>
 #include <time.h>
 #include <stdint.h>
+#include <math.h>
 
-static int n, c_mid, skew_mode;
+static int n, c_mid, skew_mode, fixed_b = 0;
 static double t0;
 
 static double now(void) {
@@ -160,7 +161,7 @@ static long saw_walk(int *s, long W) {
     h_contains_insert(h, 1);
     for (long st = 0; st < W; st++) {
         long bd = 0; int bv = -1;
-        for (int v = 0; v < m; v++) {
+        for (int v = fixed_b; v < m; v++) {
             if (h_contains_insert(h ^ zob[v], 0)) continue;
             long dE = move_delta(s, C, v, mirror(v), NULL);
             if (bv < 0 || dE < bd || (dE == bd && (rnd() & 1))) { bd = dE; bv = v; }
@@ -201,12 +202,86 @@ static int verify(int seed) {
     return bad ? 1 : 0;
 }
 
+/* Bandit over partitions ("maps from our own runs"): arm a fixes the first b variables of the
+ * skew-symmetric sequence (s_0 = +1 always, by the sign symmetry E(-s) = E(s)), so there are
+ * 2^(b-1) arms. Each pull runs one self-avoiding walk from a random start inside the arm.
+ * Arm choice: Gaussian Thompson sampling on the walks' best energies with a pooled variance. */
+static double gauss(void) {
+    double u = urand(), v = urand();
+    if (u < 1e-300) u = 1e-300;
+    return sqrt(-2.0 * log(u)) * cos(6.283185307179586 * v);
+}
+#define TOPK 32
+static int run_bandit(int b, long walklen, double tlimit, const char *out) {
+    int A = 1 << (b - 1);
+    long *cnt = calloc(A, sizeof(long)); double *sum = calloc(A, sizeof(double)), *sq = calloc(A, sizeof(double));
+    int *s = malloc(n * sizeof(int)), *gbest = malloc(n * sizeof(int));
+    int **top = malloc(TOPK * sizeof(int *)); long topE[TOPK]; int ntop = 0;
+    for (int k = 0; k < TOPK; k++) top[k] = malloc(n * sizeof(int));
+    long gbestE = -1, pulls = 0; char fn[512]; double lastsave = 0;
+    fixed_b = b;
+    while (now() - t0 < tlimit) {
+        int arm = -1;
+        if (pulls < A) arm = (int)pulls;
+        else {
+            double within = 0; long dof = 0;
+            for (int a = 0; a < A; a++) if (cnt[a] > 0) {
+                within += sq[a] - sum[a] * sum[a] / cnt[a]; dof += cnt[a] - 1; }
+            double var = dof > 0 ? within / dof : 1e6;
+            double bestth = 0;
+            for (int a = 0; a < A; a++) {
+                double th = sum[a] / cnt[a] + sqrt(var / cnt[a]) * gauss();
+                if (arm < 0 || th < bestth) { bestth = th; arm = a; }
+            }
+        }
+        /* prefix: s_0 = +1, s_1..s_{b-1} from the arm's bits */
+        s[0] = 1;
+        for (int v = 1; v < b; v++) s[v] = ((arm >> (v - 1)) & 1) ? 1 : -1;
+        for (int v = b; v <= c_mid; v++) s[v] = (rnd() & 1) ? 1 : -1;
+        symmetrize(s);
+        long E = saw_walk(s, walklen);
+        pulls++; cnt[arm]++; sum[arm] += E; sq[arm] += (double)E * E;
+        /* keep the TOPK best distinct results */
+        int dup = 0;
+        for (int k = 0; k < ntop && !dup; k++) if (topE[k] == E && !memcmp(top[k], s, n * sizeof(int))) dup = 1;
+        if (!dup) {
+            if (ntop < TOPK) { memcpy(top[ntop], s, n * sizeof(int)); topE[ntop++] = E; }
+            else { int w = 0; for (int k = 1; k < TOPK; k++) if (topE[k] > topE[w]) w = k;
+                   if (E < topE[w]) { memcpy(top[w], s, n * sizeof(int)); topE[w] = E; } }
+        }
+        double t = now() - t0;
+        if (gbestE < 0 || E < gbestE) {
+            gbestE = E; memcpy(gbest, s, n * sizeof(int));
+            printf("t=%.1f pull=%ld arm=%d E=%ld F=%.4f\n", t, pulls, arm, E, (double)n * n / (2.0 * E));
+            fflush(stdout);
+            snprintf(fn, sizeof fn, "%s.best", out);
+            FILE *f = fopen(fn, "w"); write_bits(f, gbest); fprintf(f, "\n%ld\n", gbestE); fclose(f);
+        }
+        if (t - lastsave > 60 || now() - t0 >= tlimit) {
+            lastsave = t;
+            snprintf(fn, sizeof fn, "%s.top", out);
+            FILE *f = fopen(fn, "w");
+            for (int k = 0; k < ntop; k++) { write_bits(f, top[k]); fprintf(f, "\n"); }
+            fclose(f);
+            snprintf(fn, sizeof fn, "%s.arms", out);
+            f = fopen(fn, "w");
+            for (int a = 0; a < A; a++) fprintf(f, "%d %ld %.1f\n", a, cnt[a], cnt[a] ? sum[a] / cnt[a] : 0.0);
+            fclose(f);
+            long mn = -1, mx = 0; for (int a = 0; a < A; a++) { if (mn < 0 || cnt[a] < mn) mn = cnt[a]; if (cnt[a] > mx) mx = cnt[a]; }
+            printf("status t=%.0f pulls=%ld best=%ld pulls/arm min=%ld max=%ld\n", t, pulls, gbestE, mn, mx);
+            fflush(stdout);
+        }
+    }
+    printf("done t=%.1f pulls=%ld best E=%ld F=%.4f\n", now() - t0, pulls, gbestE, (double)n * n / (2.0 * gbestE));
+    return 0;
+}
+
 int main(int argc, char **argv) {
     const char *mode = "skew2free", *out = "run", *init = NULL;
     double tlimit = 60, tswitch = -1;
     int seed = 1, P = 40, verify_only = 0;
     double iterfac = 8.0, tenfac = 0.15;
-    int use_saw = 0; long walklen = 100000;
+    int use_saw = 0, bandit_b = 0; long walklen = 100000;
     n = 527;
     for (int a = 1; a < argc; a++) {
         if (!strcmp(argv[a], "-n")) n = atoi(argv[++a]);
@@ -221,6 +296,7 @@ int main(int argc, char **argv) {
         else if (!strcmp(argv[a], "-tenfac")) tenfac = atof(argv[++a]);
         else if (!strcmp(argv[a], "-verify")) verify_only = 1;
         else if (!strcmp(argv[a], "-saw")) use_saw = 1;
+        else if (!strcmp(argv[a], "-bandit")) bandit_b = atoi(argv[++a]);
         else if (!strcmp(argv[a], "-walk")) walklen = atol(argv[++a]);
         else { fprintf(stderr, "unknown arg %s\n", argv[a]); return 2; }
     }
@@ -232,6 +308,10 @@ int main(int argc, char **argv) {
     skew_mode = want_skew;
     rs0 ^= (uint64_t)seed * 0x9E3779B97F4A7C15ULL; rs1 ^= (uint64_t)seed * 0xBF58476D1CE4E5B9ULL;
     for (int i = 0; i < 20; i++) rnd();
+    if (bandit_b > 0) {
+        if (!skew_mode) { fprintf(stderr, "bandit needs -mode skew\n"); return 2; }
+        t0 = now(); return run_bandit(bandit_b, walklen, tlimit, out);
+    }
 
     int **pop = malloc(P * sizeof(int *)); long *popE = malloc(P * sizeof(long));
     int *child = malloc(n * sizeof(int)), *gbest = malloc(n * sizeof(int));
