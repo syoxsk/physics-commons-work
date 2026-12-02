@@ -264,3 +264,8 @@ maximum with full digits; verify anything > 1 + 1e-6 in 50 digits; update README
   block completed (lp_baseline.py, classical_lw.py, pycddlib >= 3); search.py docstring corrected
   (basic_min is recorded, not enforced; all objectives listed). Additional exact sample:
   κ = 10⁴, ε = 10⁻⁷ gives Conjecture-6 LHS = −1.992e−14 (checked).
+- Re-check by the same reviewer after the fixes: "OK to freeze" (all items fixed; committed
+  bytecode removed afterwards, .gitignore added).
+- Frozen version for #68: commit ba895aa0aa5aa3e69a3c3ba323568c610bd20a58 (`ba895aa`). Pushing the tag pc-296-v1 from this session
+  was refused by the git proxy (HTTP 403), so the frozen version is referenced by its commit
+  permalink; the owner can add the tag as a GitHub release if wanted.

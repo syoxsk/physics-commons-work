@@ -40,8 +40,8 @@ Each problem folder is self-contained, so it can be linked directly from a Physi
    code; log closed. No "updated numbers will follow".
 2. Independent check: a separate reviewer that has not seen the work re-runs the verification
    scripts and checks every claim against its source. Post only if nothing is found.
-3. Fixed tag: the issue links to a frozen tag (e.g. `pc-296-v1`), not the moving branch; later work
-   goes into the log and never changes what reviewers are checking.
+3. Fixed version: the issue links to a frozen commit permalink (github.com/…/tree/<full SHA>/…) or a tag,
+   not the moving branch; later work goes into the log and never changes what reviewers are checking.
 4. Secondary results stay out: open or purely numerical side results go into a clearly separate
    "ongoing" section or a later issue.
 
