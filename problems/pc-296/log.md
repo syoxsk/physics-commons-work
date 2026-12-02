@@ -82,9 +82,6 @@ Times are Europe/Berlin.
   near s0 Ingleton decreases about linearly in the perturbation while C grows faster.
   Note this concerns the conjecture, not rays I/II: the states approach s0 (C = G = 0), not a
   point with C = 0 and G > 0.
-- Classical comparison (Boege, arXiv:2204.03971, via WebFetch summary, to be read directly): for
-  random variables the constraint I(A;C|B) = 0 alone already implies Ingleton, and not "essentially
-  conditionally" — so classically G/C is bounded. The growth above is a quantum effect.
 - Literature status of Conjecture 6 (from the report): open; Majenz 2018 calls his inequality a step
   towards proving it. No refutation found yet.
 
@@ -128,3 +125,38 @@ Same behaviour in every dimension where Ingleton can be violated (the value is l
 Distance to rays I/II: best (2,2,2,2,8/16) 1/7 and 1/14, (3,3,3,3,3) 0.1265 and 0.0699,
 (3,3,3,3,9) 0.1429 and 0.0721 — all worse than the stabilizer (Ingleton-cone) baseline from
 `code/lp_baseline.py`: 1/9 for ray I, 1/17 for ray II. No progress toward the rays at these sizes.
+
+### Linden–Winter Conjecture 6 is false — explicit counterexample (20:40–20:55)
+
+- Correction first: an earlier note in this log (now removed) said that classically G/C is bounded,
+  based on a WebFetch summary of Boege (arXiv:2204.03971). That summary mixed up which Ingleton
+  instance is meant. Direct test (`code/classical_lw.py`, classical distributions on {0,1}^4):
+  max G/(C+δ) = 15.0, 65.9, 296.1 for δ = 1e-5, 1e-7, 1e-9 — the same growth as for quantum states.
+  So the effect is already classical.
+- Kaced & Romashchenko (IEEE Trans. Inf. Theory 59 (2013) 7149, arXiv:1207.5742) prove that the
+  classical conditional Ingleton inequality (I4′) — "I(A′:D′|C′) = I(A′:C′|D′) = 0 ⇒ Ingleton
+  □_{A′B′,C′D′} ≥ 0" — is essentially conditional (no Lagrange multipliers), via a binary family
+  (their Claim 4, ε ∈ [0, 1/4]; atoms (A′,B′,C′,D′): 0000 ε, 1100 ε, 0110 1/4, 1110 1/4−ε, 0001 1/4−ε,
+  1001 1/4; table read from the ar5iv HTML of the paper).
+- Relabel A = C′, B = D′, C = A′, D = B′. Then (I4′)'s constraints are exactly the first two LW
+  constraints I(A;C|B) = I(B;C|A) = 0, and □ is our Ingleton(AB;CD). `code/kr_family.py` (sympy,
+  exact): in nats,
+    Ingleton = −2ε² + 4ε³ + O(ε⁴)   (matches KR's −(2/ln2)ε² in bits),
+    I(A;C|B) = I(B;C|A) = 4ε³ + O(ε⁴)   (matches KR's Θ(ε³)),
+    I(A;B|D) = 0 exactly,
+    G = I(C;AB) − I(C;D) = 2ε² + 4ε³ + O(ε⁴),   C = 8ε³ + O(ε⁴),   G/C = 1/(4ε) + O(1).
+  Exact values: ε = 10^−2, 10^−3, 10^−4 give G/C = 25.50, 250.50, 2500.50.
+- Conjecture 6 (LW 2005, Sec. 6, checked in the paper): "there exist positive constants κ1, κ2, κ3
+  such that for all quadripartite states κ1 I(A;C|B) + κ2 I(C;B|A) + κ3 I(A;B|D) + [I(C;D) − I(C;AB)] ≥ 0".
+  On the family above the left side is 4(κ1 + κ2)ε³ − 2ε² + O(ε³), negative for small ε, for every
+  choice of κ1, κ2, κ3. The family consists of classical distributions, i.e. diagonal 4-qubit
+  density matrices, which are quadripartite quantum states. **So Conjecture 6 is false.**
+- Consistency with our numerics: the family has G ∝ C^{2/3}; the optimizer found G ≈ C^{0.70}.
+- Consequence for PC-296: the route "prove Conjecture 6 ⇒ Γ̄_4 ≠ Σ_4" is closed. Majenz's quantum
+  inequality (arXiv:1810.10436, Thm 2.9: I(A:C|B) = I(B:C|A) = 0 ⇒ I(C:AB) ≤ I(C:D) + I(A:B|D)),
+  described there as "a step towards proving" the conjecture, is a quantum version of the
+  conditional inequality (I4′); by KR it has no unconditional extension with multipliers even for
+  classical distributions. It does not settle whether rays I/II are approachable: the family tends to
+  a point with C = G = 0, not to a point with C = 0 and G > 0.
+- Literature check for prior notice of this: not found in the report, in Majenz 2018 (still calls it
+  a step towards a proof), or in a quick web search. Needs a final check before any claim of novelty.

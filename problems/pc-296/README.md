@@ -21,7 +21,17 @@ optimizer and code stated.
 ## Results so far
 
 - Σ_4: 76 extreme rays, 16 orbits under S_4, 8 orbits under S_5 (with purifier). The two open
-  classes (Linden–Winter rays I and II) contain 40 of the 76 rays. Details in [log.md](log.md).
+  classes (Linden–Winter rays I and II) contain 40 of the 76 rays.
+- **Linden–Winter Conjecture 6 (2005) is false.** The binary family of Kaced & Romashchenko (2013,
+  Claim 4), relabelled, is a family of diagonal 4-qubit states with I(A;C|B) = I(B;C|A) = 4ε³ + O(ε⁴),
+  I(A;B|D) = 0 and I(C;AB) − I(C;D) = 2ε² + O(ε³) (nats), so no positive constants κ1, κ2, κ3 work.
+  Exact computation in `code/kr_family.py`. Our optimizer found the same behaviour independently.
+- **The candidate inequality (4.6) of Bao, Cao, Walter & Wang (2015) is false.** Counterexample: the
+  uniform distribution on the atoms (A,B,C,D) ∈ {0000, 0001, 0010, 0100, 1011} (a diagonal 4-qubit state)
+  gives left side (1/5)·ln(3^9/2^14) > 0. Exact check in `code/exact_counterexample.py`.
+- Identity: I(A;C|B) + I(B;C|A) + I(A;B|D) − [I(C;AB) − I(C;D)] = Ingleton(AB;CD).
+- No progress yet on approaching rays I/II themselves (optimizer stays above the stabilizer baseline).
+  Details for everything in [log.md](log.md).
 
 ## Reproduction
 
@@ -29,6 +39,9 @@ optimizer and code stated.
 pip install pycddlib   # needs cddlib and gmp (Ubuntu: libcdd-dev libgmp-dev)
 python3 code/enumerate_rays.py 3
 python3 code/enumerate_rays.py 4
+python3 code/kr_family.py              # Conjecture 6 counterexample (sympy)
+python3 code/exact_counterexample.py    # BCWW (4.6) counterexample (sympy)
+python3 code/search.py lw 2 2 2 2 4 40 5 out.json   # numerical search, see log for all runs
 ```
 
 ## Sources used
@@ -36,3 +49,6 @@ python3 code/enumerate_rays.py 4
 - Problem page and task package (gated): https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-tasks
 - N. Linden, A. Winter, Commun. Math. Phys. 259 (2005) 129, arXiv:quant-ph/0406162 (via the literature report)
 - N. Linden, F. Matúš, M. B. Ruskai, A. Winter, arXiv:1302.5453 (via the literature report)
+- N. Bao, C. Cao, M. Walter, Z. Wang, JHEP 09 (2015) 203, arXiv:1507.05650 (Sec. 4, ineq. (4.6); Table 1)
+- T. Kaced, A. Romashchenko, IEEE Trans. Inf. Theory 59 (2013) 7149, arXiv:1207.5742 (Claim 4)
+- C. Majenz, PhD thesis, arXiv:1810.10436 (Conjecture 2.8, Theorem 2.9)

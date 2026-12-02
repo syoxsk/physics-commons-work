@@ -37,22 +37,27 @@ def run_opt(k, restarts, seed):
     return best
 
 
-for k in (2, 3):
-    v, z = run_opt(k, 20 if k == 2 else 6, k)
-    p = np.exp(z - z.max()); p /= p.sum()
-    s = entvec(p, k)
-    print(f"k={k}: max (4.6)/sum(S) over classical distributions = {v:.6f}; (4.6) = {BCWW46 @ s:.6f}, "
-          f"Ingleton = {INGLETON @ s:.6f}; support size {(p > 1e-6).sum()}")
+def main():
+    for k in (2, 3):
+        v, z = run_opt(k, 20 if k == 2 else 6, k)
+        p = np.exp(z - z.max()); p /= p.sum()
+        s = entvec(p, k)
+        print(f"k={k}: max (4.6)/sum(S) over classical distributions = {v:.6f}; (4.6) = {BCWW46 @ s:.6f}, "
+              f"Ingleton = {INGLETON @ s:.6f}; support size {(p > 1e-6).sum()}")
 
-# exhaustive: uniform distributions on t atoms of {0,1}^4, t = 2..6
-best = None
-for t in range(2, 7):
-    for atoms in itertools.combinations(range(16), t):
-        p = np.zeros(16); p[list(atoms)] = 1.0 / t
-        s = entvec(p, 2)
-        val = BCWW46 @ s
-        if best is None or val > best[0]:
-            best = (val, atoms, s)
-val, atoms, s = best
-print("best uniform-atom distribution on {0,1}^4: (4.6) =", round(val, 6), "atoms (bits in order A,B,C,D):",
-      [format(a, "04b") for a in atoms])
+    # exhaustive: uniform distributions on t atoms of {0,1}^4, t = 2..6
+    best = None
+    for t in range(2, 7):
+        for atoms in itertools.combinations(range(16), t):
+            p = np.zeros(16); p[list(atoms)] = 1.0 / t
+            s = entvec(p, 2)
+            val = BCWW46 @ s
+            if best is None or val > best[0]:
+                best = (val, atoms, s)
+    val, atoms, s = best
+    print("best uniform-atom distribution on {0,1}^4: (4.6) =", round(val, 6), "atoms (bits in order A,B,C,D):",
+          [format(a, "04b") for a in atoms])
+
+
+if __name__ == "__main__":
+    main()
