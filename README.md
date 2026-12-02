@@ -34,6 +34,17 @@ Each problem folder is self-contained, so it can be linked directly from a Physi
 - Partial or negative results are reported as such, stating clearly what is proved and what is not.
 - Nothing is posted to Physics Commons without the owner's explicit approval.
 
+## Before a submission (agreed 2026-12-02)
+
+1. Freeze: all runs finished and converged; every number in the write-up re-computed from the final
+   code; log closed. No "updated numbers will follow".
+2. Independent check: a separate reviewer that has not seen the work re-runs the verification
+   scripts and checks every claim against its source. Post only if nothing is found.
+3. Fixed tag: the issue links to a frozen tag (e.g. `pc-296-v1`), not the moving branch; later work
+   goes into the log and never changes what reviewers are checking.
+4. Secondary results stay out: open or purely numerical side results go into a clearly separate
+   "ongoing" section or a later issue.
+
 ## License
 
 Code: Apache License 2.0 (see [LICENSE](LICENSE)).
