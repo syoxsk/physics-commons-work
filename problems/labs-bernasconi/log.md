@@ -95,7 +95,7 @@ Times are Europe/Berlin.
 | run | best E | F | pulls | best found at |
 |---|---|---|---|---|
 | bandit11 | 24119 | 5.758 | 870 | 1578 s |
-| bandit12 | 24223 | 5.733 | 870 | 3266 s (approx.; 24527 until late) |
+| bandit12 | 24223 | 5.733 | 870 | 2568 s |
 
 - The bandit with single walks is weaker than the memetic search: 24119 after 55 min vs
   23527 after 4 min (prod_skew). Walks without recombination do not get as low.
