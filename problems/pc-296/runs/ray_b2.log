@@ -1,0 +1,11 @@
+rayI dims=(2, 2, 2, 2, 4) restarts=16 best=-0.142857 (gain 9.104e-15, constraints 3.619e-14, ingleton 2.709e-14) top5=[-0.142857, -0.142857, -0.142857, -0.142857, -0.142857] basic_min=-1.38e-14 time=1s
+rayII dims=(2, 2, 2, 2, 4) restarts=16 best=-0.0714286 (gain 6.717e-14, constraints 5.873e-14, ingleton -8.771e-15) top5=[-0.071429, -0.071429, -0.071429, -0.071429, -0.071429] basic_min=-1.42e-14 time=1s
+rayI dims=(3, 3, 3, 3, 3) restarts=16 best=-0.126519 (gain 0.4621, constraints 0.4621, ingleton 2.436e-13) top5=[-0.126519, -0.126519, -0.126519, -0.126519, -0.126519] basic_min=4.00e-15 time=3s
+rayII dims=(3, 3, 3, 3, 3) restarts=16 best=-0.069919 (gain 1.099, constraints 1.099, ingleton 1.401e-13) top5=[-0.069919, -0.069919, -0.071429, -0.071429, -0.071429] basic_min=-9.77e-15 time=2s
+rayI dims=(2, 2, 2, 2, 16) restarts=16 best=-0.142857 (gain 5.218e-15, constraints 3.071e-13, ingleton 3.021e-13) top5=[-0.142857, -0.142857, -0.142857, -0.142857, -0.25] basic_min=-1.47e-14 time=1s
+rayII dims=(2, 2, 2, 2, 16) restarts=16 best=-0.0714286 (gain 1.998e-13, constraints 3.433e-13, ingleton 1.433e-13) top5=[-0.071429, -0.071429, -0.071429, -0.071429, -0.071429] basic_min=3.55e-15 time=1s
+rayI dims=(3, 3, 3, 3, 9) restarts=16 best=-0.126519 (gain 0.4621, constraints 0.4621, ingleton 1.452e-12) top5=[-0.126519, -0.126519, -0.142857, -0.25, -0.25] basic_min=-7.03e-15 time=5s
+rayII dims=(3, 3, 3, 3, 9) restarts=16 best=-0.111051 (gain -0.006335, constraints 0.1402, ingleton 0.1466) top5=[-0.111051, -0.111051, -0.111051, -0.111051, -0.111051] basic_min=2.94e-13 time=4s
+rayI dims=(4, 4, 4, 4, 4) restarts=16 best=-0.111111 (gain 0.6931, constraints 0.6931, ingleton 4.596e-13) top5=[-0.111111, -0.111111, -0.111111, -0.111111, -0.111111] basic_min=4.88e-15 time=5s
+rayII dims=(4, 4, 4, 4, 4) restarts=16 best=-0.0714286 (gain 7.303e-13, constraints 1.111e-12, ingleton 3.804e-13) top5=[-0.071429, -0.071429, -0.092765, -0.0943, -0.094357] basic_min=-6.00e-15 time=12s
+zy dims=(3, 3, 3, 3, 3) restarts=40 best=-2.91407e-14 (gain 2.984e-13, constraints 0.7518, ingleton 0.7518) top5=[-0.0, -0.0, -0.0, -0.0, -0.0] basic_min=1.78e-15 time=8s

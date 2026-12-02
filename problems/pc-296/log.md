@@ -178,3 +178,39 @@ Distance to rays I/II: best (2,2,2,2,8/16) 1/7 and 1/14, (3,3,3,3,3) 0.1265 and 
   - In the five-atom counterexample I(C;D|B) = 0 and Ingleton(AB;CD) = −(1/5)ln(3^9/2^14) exactly.
   - Sample exact check of Result 1: κ1 = κ2 = κ3 = 100, ε = 1/1000 gives Conjecture-6 LHS = −1.204e-6.
 - Wrote `RESULTS.md` (polished note with statements, proofs, citations and reproduction commands).
+
+### Zhang–Yeung block, hour 1 (21:30–22:00)
+
+- Code check (theorem): Zhang–Yeung holds for all classical distributions. `code/classical_zy.py`:
+  max ZY/ΣS over optimized distributions = 1.2e-16 ({0,1}^4, 30 restarts) and −1.1e-15 ({0,1,2}^4) ✓.
+- Placement trick: the state space with local dimensions (d_A,…,d_E) under a party permutation is the
+  space with permuted dimensions, so running ZY on every placement of the large factor covers all
+  inequivalent ZY instances (S_5 orbit) for these dimension patterns.
+- **Optimizer problem found and fixed:** with scipy's default L-BFGS-B tolerances the runs stopped
+  after 10–90 iterations (relative ftol), far from convergence at small objective values. Fixed by
+  ftol = 1e-16, gtol = 1e-11, maxfun = 4·maxiter (now 1000–3600 iterations per restart). This
+  affects the earlier distance-to-ray and Zhang–Yeung numbers (they were under-converged); the
+  LW-ratio and (4.6) findings are unaffected (they rest on found violations and exact families).
+- Converged Zhang–Yeung search (max ZY/ΣS; positive would be a violation; smallest effect we would
+  count: > 1e-6 and confirmed in 50 digits):
+
+  | dimension patterns (all placements) | restarts each | max ZY/ΣS |
+  |---|---|---|
+  | (2,2,2,2,2) with one factor 4, 8 or 16 (15 runs) | 30 | between −3e-14 and −3e-16 |
+  | (3,3,3,3,3) with one factor 9 (5 runs) | 12 | between −6e-13 and −4e-14 |
+  | (3,3,3,3,3) | 40 | −2.9e-14 |
+  | (4,4,4,4,4) | 12 | −1.2e-13 |
+
+  No violation: the maximum is 0 (attained by states where both sides vanish). Consistent with
+  Cadney–Linden–Winter 2012, now up to local dimension 16 on one party and 4 on all five.
+- Converged distance to rays (stabilizer baseline: ray I 1/9 = 0.1111, ray II 1/17 = 0.0588):
+
+  | dims | ray I | ray II |
+  |---|---|---|
+  | (2,2,2,2,4), (2,2,2,2,16) | 0.1429 (1/7) | 0.0714 (1/14) |
+  | (3,3,3,3,3) | 0.1265 | 0.0699 |
+  | (3,3,3,3,9) | 0.1265 | 0.1111 (stuck) |
+  | (4,4,4,4,4) | **0.1111 = 1/9** | 0.0714 |
+
+  At (4,4,4,4,4) the optimizer reaches exactly the stabilizer value for ray I (Ingleton ≈ 0 at the
+  optimum) but never goes below it; ray II stays above its baseline. No sign of approach.

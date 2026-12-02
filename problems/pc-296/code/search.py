@@ -77,9 +77,18 @@ def run(obj, dims, restarts, seed, maxiter=3000):
 
     results = []
     t0 = time.time()
+    init_x = None
+    if os.environ.get("INIT_FROM"):
+        # structured start: a stored optimum (same dims) plus Gaussian noise of relative size INIT_NOISE
+        init_x = np.array(json.load(open(os.environ["INIT_FROM"]))["best"]["x"])
+        noise = float(os.environ.get("INIT_NOISE", "0.1"))
     for r in range(restarts):
-        x0 = P.random_x(rng)
-        res = minimize(fun, x0, jac=True, method="L-BFGS-B", options={"maxiter": maxiter})
+        if init_x is not None and len(init_x) == 2 * P.D:
+            x0 = init_x / np.linalg.norm(init_x) + noise * rng.standard_normal(2 * P.D) / np.sqrt(2 * P.D)
+        else:
+            x0 = P.random_x(rng)
+        res = minimize(fun, x0, jac=True, method="L-BFGS-B",
+                       options={"maxiter": maxiter, "maxfun": 4 * maxiter, "ftol": 1e-16, "gtol": 1e-11})
         s = P.entropies(res.x)
         v, _ = f(s)
         basic_min = float((rows @ s).min())
