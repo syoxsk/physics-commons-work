@@ -111,3 +111,33 @@ Times are Europe/Berlin.
   (no improvement after 246 s). That fit is falsified by its own run, so it gives no better outlook.
 - Hour 2 decision: one last refinement — memetic SAW search seeded with our own best pools
   (bandit tops + memetic populations), both cores, then close Problem 19.
+
+### Hour 2 (started 15:24)
+
+- Refinement: memetic SAW, skew, P = 40, walk 20000, 3300 s; seed 21 starts from prod_skew population + bandit11 top 32, seed 22 from prod_skew population + bandit12 top 32.
+- Launch error: seed 22 started before its init file was written (my shell command backgrounded
+  the file creation together with the first run), so it began from random sequences (loaded = 0).
+  Killed after ~10 min and restarted at 15:34 with the pool loaded (loaded = 40), time 2700 s.
+
+### Hour 2 results (15:25–16:20)
+
+| run | start pool | best E | F | best found at |
+|---|---|---|---|---|
+| refine21 | prod_skew pop + bandit11 top | 23527 | 5.902 | no improvement on the loaded best in 3300 s |
+| refine22 | prod_skew pop + bandit12 top | 23183 | 5.990 | 451 s, then no improvement for 2250 s |
+
+- New best: n = 527, E = 23183, F = 277729/46366 ≈ 5.990. Checker (now `submission/sequences.json`,
+  `check_output.txt`): valid, level A, milestone L0, raw score 16.633093, judged points
+  16.633093 × 2/3 = 11.09 → capped at 10. Matches the prediction from `task.md`.
+- Same pattern as before: one improvement early, then stagnation of the population.
+
+### Problem 19 closed (2026-12-02, 16:20)
+
+- Per the pre-registered stopping rule (hour 1), work on Problem 19 stops here.
+- Final best: n = 527, E = 23183, F ≈ 5.99 — 19.9 % above the record E = 19343 and 16.9 % above the
+  F = 7 line (E ≤ 19837). No record beaten; nothing is submitted to Physics Commons.
+- What we learned: skew-symmetric search with even-k evaluation is ~2× faster and better than free
+  search at equal time; self-avoiding walks beat tabu search here; a bandit over prefix partitions
+  showed no arm effect (rho = 0.122 < 0.252); with 2 CPU cores our search stagnates near F ≈ 6.
+  The published records were found with GPU-parallel search (per the abstracts of arXiv:2409.07222
+  and arXiv:2607.09688).
