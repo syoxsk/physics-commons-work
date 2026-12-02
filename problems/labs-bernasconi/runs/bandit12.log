@@ -1,0 +1,65 @@
+t=3.6 pull=1 arm=0 E=26863 F=5.1694
+t=7.4 pull=2 arm=1 E=26375 F=5.2650
+t=11.1 pull=3 arm=2 E=26271 F=5.2858
+t=14.9 pull=4 arm=3 E=26007 F=5.3395
+t=40.7 pull=11 arm=10 E=25159 F=5.5195
+t=47.7 pull=13 arm=12 E=24887 F=5.5798
+status t=63 pulls=17 best=24887 pulls/arm min=0 max=1
+status t=123 pulls=32 best=24887 pulls/arm min=0 max=1
+status t=187 pulls=49 best=24887 pulls/arm min=0 max=1
+t=198.9 pull=52 arm=51 E=24759 F=5.6086
+status t=247 pulls=64 best=24759 pulls/arm min=1 max=1
+t=290.4 pull=75 arm=42 E=24671 F=5.6287
+status t=310 pulls=80 best=24671 pulls/arm min=1 max=3
+status t=370 pulls=95 best=24671 pulls/arm min=1 max=4
+status t=431 pulls=110 best=24671 pulls/arm min=1 max=6
+status t=491 pulls=126 best=24671 pulls/arm min=1 max=6
+status t=553 pulls=142 best=24671 pulls/arm min=1 max=6
+status t=617 pulls=158 best=24671 pulls/arm min=1 max=7
+t=621.1 pull=159 arm=58 E=24527 F=5.6617
+status t=677 pulls=173 best=24527 pulls/arm min=1 max=8
+status t=738 pulls=188 best=24527 pulls/arm min=1 max=9
+status t=801 pulls=202 best=24527 pulls/arm min=1 max=10
+status t=863 pulls=217 best=24527 pulls/arm min=1 max=12
+status t=924 pulls=232 best=24527 pulls/arm min=1 max=12
+status t=984 pulls=247 best=24527 pulls/arm min=1 max=14
+status t=1046 pulls=263 best=24527 pulls/arm min=1 max=14
+status t=1108 pulls=279 best=24527 pulls/arm min=1 max=14
+status t=1170 pulls=296 best=24527 pulls/arm min=1 max=17
+status t=1231 pulls=312 best=24527 pulls/arm min=1 max=18
+status t=1294 pulls=328 best=24527 pulls/arm min=1 max=18
+status t=1357 pulls=345 best=24527 pulls/arm min=1 max=18
+status t=1421 pulls=362 best=24527 pulls/arm min=1 max=20
+status t=1483 pulls=378 best=24527 pulls/arm min=1 max=20
+status t=1545 pulls=393 best=24527 pulls/arm min=1 max=20
+status t=1606 pulls=409 best=24527 pulls/arm min=1 max=21
+status t=1667 pulls=425 best=24527 pulls/arm min=1 max=21
+status t=1729 pulls=441 best=24527 pulls/arm min=1 max=24
+status t=1790 pulls=457 best=24527 pulls/arm min=1 max=24
+status t=1851 pulls=474 best=24527 pulls/arm min=1 max=25
+status t=1912 pulls=491 best=24527 pulls/arm min=1 max=27
+status t=1973 pulls=508 best=24527 pulls/arm min=1 max=27
+status t=2036 pulls=526 best=24527 pulls/arm min=1 max=29
+status t=2099 pulls=544 best=24527 pulls/arm min=1 max=36
+status t=2161 pulls=562 best=24527 pulls/arm min=1 max=37
+status t=2225 pulls=579 best=24527 pulls/arm min=1 max=43
+status t=2287 pulls=595 best=24527 pulls/arm min=1 max=46
+status t=2351 pulls=612 best=24527 pulls/arm min=1 max=48
+status t=2414 pulls=629 best=24527 pulls/arm min=1 max=51
+status t=2476 pulls=645 best=24527 pulls/arm min=1 max=54
+status t=2537 pulls=661 best=24527 pulls/arm min=1 max=56
+t=2567.7 pull=669 arm=3 E=24223 F=5.7328
+status t=2600 pulls=677 best=24223 pulls/arm min=1 max=58
+status t=2662 pulls=694 best=24223 pulls/arm min=1 max=65
+status t=2726 pulls=711 best=24223 pulls/arm min=1 max=68
+status t=2790 pulls=728 best=24223 pulls/arm min=1 max=71
+status t=2853 pulls=745 best=24223 pulls/arm min=1 max=73
+status t=2917 pulls=762 best=24223 pulls/arm min=1 max=73
+status t=2979 pulls=778 best=24223 pulls/arm min=1 max=75
+status t=3042 pulls=796 best=24223 pulls/arm min=1 max=81
+status t=3103 pulls=814 best=24223 pulls/arm min=1 max=83
+status t=3166 pulls=832 best=24223 pulls/arm min=1 max=85
+status t=3226 pulls=849 best=24223 pulls/arm min=1 max=89
+status t=3288 pulls=866 best=24223 pulls/arm min=1 max=91
+status t=3303 pulls=870 best=24223 pulls/arm min=1 max=93
+done t=3303.2 pulls=870 best E=24223 F=5.7328

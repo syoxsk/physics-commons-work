@@ -89,3 +89,25 @@ Times are Europe/Berlin.
   points (t in seconds) of the better run; extrapolate t* = exp((a − 19837)/b), the time to reach
   F = 7. If t* is longer than the remaining budget, stop Problem 19 after this block and move to
   PC-296 unless the owner grants more compute.
+
+### Hour 1 results (14:26–15:21)
+
+| run | best E | F | pulls | best found at |
+|---|---|---|---|---|
+| bandit11 | 24119 | 5.758 | 870 | 1578 s |
+| bandit12 | 24223 | 5.733 | 870 | 3266 s (approx.; 24527 until late) |
+
+- The bandit with single walks is weaker than the memetic search: 24119 after 55 min vs
+  23527 after 4 min (prod_skew). Walks without recombination do not get as low.
+- Do the arms carry information? Test fixed before computing: Spearman correlation of the 64 arm
+  mean energies between the two independent runs; under "no arm effect" rho ≈ 0 with
+  sd 1/sqrt(63) = 0.126, so effects below 2 SE = 0.252 are not seen. Measured rho = 0.122:
+  no arm effect seen. Partitioning by the first 7 spins does not carry usable information here.
+- Stopping rule (pre-registered) on the better run, bandit11: fit E_best = 25277.2 − 136.3·ln t,
+  t* = exp((25277.2 − 19837)/136.3) ≈ 2.2·10^17 s (~7·10^9 years). Far beyond any budget →
+  **stop Problem 19 after this 2-hour block.**
+- Cross-check on the memetic run prod_skew: its fit through the early improvements
+  (E = 31546.9 − 1454.4·ln t) predicts E ≈ 21311 at t = 1140 s; the run actually ended at 23527
+  (no improvement after 246 s). That fit is falsified by its own run, so it gives no better outlook.
+- Hour 2 decision: one last refinement — memetic SAW search seeded with our own best pools
+  (bandit tops + memetic populations), both cores, then close Problem 19.
