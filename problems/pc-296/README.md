@@ -47,7 +47,7 @@ python3 code/search.py lw 2 2 2 2 4 40 5 out.json   # numerical search, see log 
 ## Sources used
 
 - Problem page and task package (gated): https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-tasks
-- N. Linden, A. Winter, Commun. Math. Phys. 259 (2005) 129, arXiv:quant-ph/0406162 (via the literature report)
+- N. Linden, A. Winter, Commun. Math. Phys. 259 (2005) 129, arXiv:quant-ph/0406162 (Theorem 1, Conjecture 6 checked in the paper)
 - N. Linden, F. Matúš, M. B. Ruskai, A. Winter, arXiv:1302.5453 (via the literature report)
 - N. Bao, C. Cao, M. Walter, Z. Wang, JHEP 09 (2015) 203, arXiv:1507.05650 (Sec. 4, ineq. (4.6); Table 1)
 - T. Kaced, A. Romashchenko, IEEE Trans. Inf. Theory 59 (2013) 7149, arXiv:1207.5742 (Claim 4)
