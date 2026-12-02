@@ -29,3 +29,13 @@ e2, e3, e5 = [int(q * L) for q in (a2, a3, a5)]
 num = 2 ** max(e2, 0) * 3 ** max(e3, 0) * 5 ** max(e5, 0)
 den = 2 ** max(-e2, 0) * 3 ** max(-e3, 0) * 5 ** max(-e5, 0)
 print(f"(4.6) LHS = (1/{L}) * log({num}/{den});  {num} > {den}: {num > den}")
+
+
+def I(X, Y, Z=""):
+    return H(X + Z) + H(Y + Z) - H(X + Y + Z) - (H(Z) if Z else 0)
+
+
+ing = sp.nsimplify(sp.expand(sp.expand_log(I("A", "B", "C") + I("A", "B", "D") + I("C", "D") - I("A", "B"), force=True)))
+cmi = sp.nsimplify(sp.expand(sp.expand_log(I("C", "D", "B"), force=True)))
+print("Ingleton(AB;CD) =", ing, "  I(C;D|B) =", cmi)
+print("identity (4.6) LHS = -Ingleton(AB;CD) - I(C;D|B) holds here:", sp.simplify(val + ing + cmi) == 0)

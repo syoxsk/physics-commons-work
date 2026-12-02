@@ -160,3 +160,21 @@ Distance to rays I/II: best (2,2,2,2,8/16) 1/7 and 1/14, (3,3,3,3,3) 0.1265 and 
   a point with C = G = 0, not to a point with C = 0 and G > 0.
 - Literature check for prior notice of this: not found in the report, in Majenz 2018 (still calls it
   a step towards a proof), or in a quick web search. Needs a final check before any claim of novelty.
+
+### Novelty check and write-up (21:20–21:45)
+
+- Second Advanced Research report (novelty check, shared in the chat): no source found that states
+  that LW Conjecture 6 is false, links it to Kaced–Romashchenko, or calls the LW/Majenz inequality
+  essentially conditional; no published test, counterexample or erratum for BCWW (4.6); the (I4′)
+  connection, the C − G = Ingleton identity and the Table 1 misprint were not found noted anywhere.
+  Closest prior statement: Ibinson–Linden–Winter (arXiv:quant-ph/0611057, Sec. VII) doubted the
+  heuristics but kept the conjecture open. Search was targeted, not exhaustive.
+- All quotes used in RESULTS.md re-checked against the papers (LW 2005 Sec. 6; Majenz 2018;
+  ILW Sec. VII; KR 2013 Theorem 3 and (I4′); BCWW Sec. 4.2).
+- New exact facts while writing up:
+  - LHS of (4.6) = −Ingleton(AB;CD) − I(C;D|B) (coefficient check), so (4.6) ⇔
+    Ingleton(AB;CD) + I(C;D|B) ≥ 0.
+  - Max of the (4.6) LHS over Σ_4 ∩ Ingleton cone (ΣS = 1) is 0 (LP); over Σ_4 it is 1/23.
+  - In the five-atom counterexample I(C;D|B) = 0 and Ingleton(AB;CD) = −(1/5)ln(3^9/2^14) exactly.
+  - Sample exact check of Result 1: κ1 = κ2 = κ3 = 100, ε = 1/1000 gives Conjecture-6 LHS = −1.204e-6.
+- Wrote `RESULTS.md` (polished note with statements, proofs, citations and reproduction commands).

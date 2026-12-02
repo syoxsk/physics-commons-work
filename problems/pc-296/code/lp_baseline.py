@@ -32,3 +32,10 @@ for name, r in (("rayI", RAY_I), ("rayII", RAY_II)):
                 d = a @ v / v.sum()
                 best = d if best is None or d < best else best
     print(f"{name}: LP min over Ingleton cone = {res.fun:.6f};  min over realized extreme rays = {best:.6f}")
+
+# BCWW candidate (4.6): maximum of its left side over the Ingleton cone and over Sigma_4 (sum S = 1)
+from qentropy import BCWW46  # noqa: E402
+for label, A in (("Sigma_4 with all Ingleton", np.vstack([rows, ing])), ("Sigma_4", rows)):
+    res = linprog(-BCWW46, A_ub=-A, b_ub=np.zeros(len(A)), A_eq=np.ones((1, 15)), b_eq=[1],
+                  bounds=[(0, None)] * 15, method="highs")
+    print(f"max of (4.6) LHS over {label} (sum S = 1): {-res.fun:.6f}")
