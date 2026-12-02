@@ -23,7 +23,7 @@ Each problem folder is self-contained, so it can be linked directly from a Physi
 
 | Problem | Folder | Status | Issue |
 |---|---|---|---|
-| PC-296 — Universal linear inequalities for the quantum entropy cone | [problems/pc-296](problems/pc-296) | in progress | – |
+| PC-296 — Universal linear inequalities for the quantum entropy cone | [problems/pc-296](problems/pc-296) | negative result submitted; rays I/II still open | [#68](https://github.com/OpenRSI-Foundation/physics-commons/issues/68) |
 | Problem 19 — Low-autocorrelation sequences in the Bernasconi model | [problems/labs-bernasconi](problems/labs-bernasconi) | closed — best F ≈ 5.99 at n = 527, record not beaten | not submitted |
 
 ## Rules we follow

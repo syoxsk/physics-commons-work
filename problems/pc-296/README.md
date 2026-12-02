@@ -1,6 +1,7 @@
 # PC-296 — Universal linear inequalities for the quantum entropy cone
 
 Physics Commons page: https://openrsi-foundation.github.io/openrsi-physics/#commons/p/PC-296
+Submission: https://github.com/OpenRSI-Foundation/physics-commons/issues/68 (negative result, posted 2026-12-02)
 Status: **in progress.** Two negative results are written up in [RESULTS.md](RESULTS.md) (main document for review);
 the question about rays I and II is still open and being worked on.
 

@@ -226,3 +226,8 @@ Distance to rays I/II: best (2,2,2,2,8/16) 1/7 and 1/14, (3,3,3,3,3) 0.1265 and 
 
 Plan for hour 2 (22:30–23:30): `zyratio` over all placements and larger dimensions, report the
 maximum with full digits; verify anything > 1 + 1e-6 in 50 digits; update README/RESULTS.
+
+- 22:00 Owner posted the submission as issue #68 (OpenRSI-Foundation/physics-commons). Intake bot
+  comment: automatic check of commit 6646f1a queued. Note: that commit predates the optimizer fix,
+  so its ray-distance sentence in RESULTS.md uses under-converged numbers; the two counterexamples
+  are unaffected.
