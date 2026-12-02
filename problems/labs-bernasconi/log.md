@@ -56,3 +56,20 @@ Times are Europe/Berlin.
   | saw100k | skew SAW, walk 100000, P = 8 | 300 s | 24759 | 5.609 |
 
   Target for milestone L1 at n = 527: F ≥ 7, i.e. E ≤ 19837; record E = 19343.
+
+- 13:56–14:15 Production runs, n = 527, P = 8, walk 20000, 1140 s each (single seeds):
+
+  | run | mode | best E | F | best found at |
+  |---|---|---|---|---|
+  | prod_skew (seed 5) | skew SAW | 23527 | 5.902 | 246 s, then no improvement for 15 min |
+  | prod_s2f (seed 6) | skew SAW, free SAW after 840 s | 23919 | 5.806 | 150 s; free phase gave no improvement |
+
+  Both runs stagnate after a few minutes while the population mean keeps creeping down:
+  the population converges, so more time with this exact method will not close the gap to F = 7.
+- Official checker on the prod_skew sequence (now in `submission/sequences.json`, output in
+  `check_output.txt`): valid, level A, E = 23527, F = 277729/47054 ≈ 5.902, milestone L0.
+- Prediction failed: from the scoring table in `task.md` (L0 points = min(10, 20(F−1)/9)) I
+  predicted 10 points; the checker reported 16.341154 (= 1153375/70581). Cause: `tests/check.py`
+  scores differently from `task.md` — L0 = (20/6)(F−1) without cap, L1 = 20 + 10(F−7)/(F_R−7),
+  L2 = 30, L3 = 30 + 70(R−E)/(R−T). The milestone definitions agree; only the points differ.
+  This is a discrepancy in the task package, worth reporting to the maintainers.

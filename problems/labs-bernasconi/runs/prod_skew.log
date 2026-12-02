@@ -1,0 +1,23 @@
+init t=32.0 mode=skew n=527 P=8 loaded=0 best E=25455 F=5.4553
+status t=62 gen=8 best=25455 popmean=25734
+t=84.9 gen=14 E=25055 F=5.5424 skew
+t=111.4 gen=21 E=24735 F=5.6141 skew
+status t=122 gen=24 best=24735 popmean=25350
+status t=183 gen=41 best=24735 popmean=25350
+status t=243 gen=59 best=24735 popmean=25117
+t=246.3 gen=60 E=23527 F=5.9023 skew
+status t=306 gen=77 best=23527 popmean=24768
+status t=368 gen=94 best=23527 popmean=24752
+status t=431 gen=111 best=23527 popmean=24702
+status t=495 gen=128 best=23527 popmean=24687
+status t=558 gen=145 best=23527 popmean=24670
+status t=621 gen=162 best=23527 popmean=24670
+status t=681 gen=178 best=23527 popmean=24631
+status t=742 gen=194 best=23527 popmean=24533
+status t=803 gen=210 best=23527 popmean=24533
+status t=865 gen=226 best=23527 popmean=24483
+status t=926 gen=243 best=23527 popmean=24462
+status t=988 gen=260 best=23527 popmean=24462
+status t=1049 gen=276 best=23527 popmean=24462
+status t=1111 gen=293 best=23527 popmean=24462
+done t=1142.7 gen=302 best E=23527 F=5.9023

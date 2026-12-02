@@ -1,0 +1,7 @@
+init t=63.2 mode=free n=527 P=40 loaded=0 best E=28439 F=4.8829
+status t=65 gen=1 best=28439 popmean=29447
+t=107.5 gen=26 E=27983 F=4.9625 free
+t=124.4 gen=36 E=27671 F=5.0184 free
+status t=126 gen=37 best=27671 popmean=29097
+status t=187 gen=73 best=27671 popmean=28839
+done t=241.2 gen=103 best E=27671 F=5.0184

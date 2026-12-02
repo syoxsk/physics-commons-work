@@ -23,7 +23,7 @@ Each problem folder is self-contained, so it can be linked directly from a Physi
 
 | Problem | Folder | Status | Issue |
 |---|---|---|---|
-| Problem 19 — Low-autocorrelation sequences in the Bernasconi model | [problems/labs-bernasconi](problems/labs-bernasconi) | in progress | – |
+| Problem 19 — Low-autocorrelation sequences in the Bernasconi model | [problems/labs-bernasconi](problems/labs-bernasconi) | in progress — best F ≈ 5.90 at n = 527 | – |
 
 ## Rules we follow
 

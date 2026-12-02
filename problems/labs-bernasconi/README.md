@@ -1,7 +1,7 @@
 # Problem 19 — Low-autocorrelation sequences in the Bernasconi model
 
 Physics Commons page: https://openrsi.foundation/openrsi-physics/#task-labs-bernasconi
-Status: **in progress** — no result yet.
+Status: **in progress** — best so far n = 527, E = 23527, F ≈ 5.902 (checker: valid, milestone L0); record not beaten.
 
 ## Problem
 
@@ -24,16 +24,25 @@ These are the record lines as stated on the Physics Commons problem page; we hav
 
 ## Result
 
-None yet.
+Best so far: n = 527, E = 23527, F = 277729/47054 ≈ 5.902 (`submission/sequences.json`, checker output in
+`check_output.txt`). Far from the record E = 19343 and from F = 7 (E ≤ 19837).
 
 ## Method
 
-To be decided — see [log.md](log.md).
+Our own C program `code/labs.c`: memetic search (population, uniform crossover, mutation) whose
+local step is either tabu search or a self-avoiding walk, in the skew-symmetric subspace (only even
+shifts change, odd C_k = 0) and optionally the full space. Details and all runs in [log.md](log.md).
 
 ## Reproduction
 
-To be added once there is code.
+```
+gcc -O3 -march=native -o labs code/labs.c
+./labs -verify -n 527
+./labs -n 527 -mode skew -saw -walk 20000 -pop 8 -time 1140 -seed 5 -out prod_skew
+```
+Run logs are in `runs/`. Results depend on the machine speed (time limit), so reruns differ.
 
 ## Sources used
 
 - Problem page: https://openrsi.foundation/openrsi-physics/#task-labs-bernasconi
+- Method prose (abstracts only, no sequence tables): arXiv:2409.07222, arXiv:2607.09688

@@ -1,0 +1,6 @@
+init t=52.1 mode=skew n=527 P=40 loaded=0 best E=26399 F=5.2602
+status t=61 gen=7 best=26399 popmean=27797
+status t=122 gen=51 best=26399 popmean=27471
+status t=182 gen=90 best=26399 popmean=27217
+status t=243 gen=131 best=26399 popmean=27099
+done t=300.5 gen=167 best E=26399 F=5.2602
