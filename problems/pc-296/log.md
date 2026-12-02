@@ -231,3 +231,12 @@ maximum with full digits; verify anything > 1 + 1e-6 in 50 digits; update README
   comment: automatic check of commit 6646f1a queued. Note: that commit predates the optimizer fix,
   so its ray-distance sentence in RESULTS.md uses under-converged numbers; the two counterexamples
   are unaffected.
+
+### Zhang–Yeung block, hour 2 (22:20–22:35)
+
+- `zyratio` (converged), max over restarts (16 per placement for qubits+4/16, 30 at (3,3,3,3,3),
+  8 per placement for qutrits+9, 8 at (4,4,4,4,4)): every run 1 − (4.4…7.5)·1e-10; overall max
+  1 − 4.41e-10 at (4,4,4,4,4). The deficit equals the δ = 1e-9 regularizer in the denominator
+  (equality cases), so ZY is saturated but never exceeded. No candidate to verify.
+- RESULTS.md: replaced the under-converged ray paragraph with the converged numbers and the ZY
+  result, marked as numerical side results outside the claim of #68. README updated to match.

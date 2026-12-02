@@ -156,12 +156,28 @@ of 10 and 30 rays, so the two open classes contain 40 of the 76 rays; the six cl
 stabilizer states [LMRW13] contain 36. Since Γ̄_4 is invariant under all five-party permutations,
 Γ̄_4 = Σ_4 if and only if rays I and II themselves are approachable.
 
-## Rays I and II themselves (open)
+## Rays I and II themselves (open; numerical side results, not part of the claim)
 
-We measured the distance of optimized entropy vectors to each ray as the summed slack of the SSA/WM
-rows tight on that ray, divided by ΣS. Stabilizer states reach 1/9 (ray I) and 1/17 (ray II)
-(linear program over Σ_4 with Ingleton, `code/lp_baseline.py`). Our optimizer did not beat this at
-local dimensions up to (3,3,3,3,9) (best: 1/7 and about 0.070). This part is ongoing.
+Two numerical probes, both with converged L-BFGS-B runs (ftol 1e-16, gtol 1e-11) over 5-party
+pure states and many random restarts:
+
+- **Distance to the rays.** Measured as the summed slack of the SSA/WM rows tight on the ray,
+  divided by ΣS (0 exactly on the ray). Stabilizer states reach 1/9 for ray I and 1/17 for ray II
+  (linear program over Σ_4 with all Ingleton inequalities, `code/lp_baseline.py`). Best found:
+  ray I 1/7 at (2,2,2,2,4) and (2,2,2,2,16), 0.1265 at (3,3,3,3,3) and (3,3,3,3,9), and exactly
+  1/9 at (4,4,4,4,4) — the stabilizer value, never below it; ray II 1/14 at most sizes, 0.0699 at
+  (3,3,3,3,3), never reaching 1/17.
+- **Zhang–Yeung.** Both rays violate the classical Zhang–Yeung inequality
+  2I(C;D) ≤ I(A;B) + I(A;CD) + 3I(C;D|A) + I(C;D|B) (in some labelling), so approaching them
+  requires quantum states that violate it — an open question. Maximizing the ratio
+  2I(C;D)/[I(A;B) + I(A;CD) + 3I(C;D|A) + I(C;D|B) + 10⁻⁹] over every placement of one larger
+  factor (4 or 16 with qubits, 9 with qutrits) and at (3,3,3,3,3) and (4,4,4,4,4): the maximum is
+  1 − 4.4·10⁻¹⁰ (equality cases; the deficit is the 10⁻⁹ regularizer), never above 1. Consistent
+  with Cadney–Linden–Winter, who found no violation of classical non-Shannon inequalities in small
+  local dimensions.
+
+At these sizes we see no sign that rays I and II can be approached. This is not evidence against
+it in larger dimensions.
 
 ## Reproduction
 

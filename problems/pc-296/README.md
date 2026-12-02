@@ -32,7 +32,8 @@ optimizer and code stated.
   uniform distribution on the atoms (A,B,C,D) ∈ {0000, 0001, 0010, 0100, 1011} (a diagonal 4-qubit state)
   gives left side (1/5)·ln(3^9/2^14) > 0. Exact check in `code/exact_counterexample.py`.
 - Identity: I(A;C|B) + I(B;C|A) + I(A;B|D) − [I(C;AB) − I(C;D)] = Ingleton(AB;CD).
-- No progress yet on approaching rays I/II themselves (optimizer stays above the stabilizer baseline).
+- Rays I/II themselves: no sign of approach up to local dimension 4 on all parties (distance never below the
+  stabilizer value; no quantum Zhang–Yeung violation, max ratio 1 − 4.4e-10). Numerical side result only.
   Details for everything in [log.md](log.md).
 
 ## Reproduction

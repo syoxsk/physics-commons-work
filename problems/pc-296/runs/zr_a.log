@@ -1,0 +1,11 @@
+zyratio dims=(4, 2, 2, 2, 2) restarts=16 best=1 (gain 2.487e-14, constraints 8.038e-13, ingleton 7.787e-13) top5=[1.0, 1.0, 1.0, 1.0, 1.0] basic_min=-6.66e-15 time=1s
+zyratio dims=(2, 4, 2, 2, 2) restarts=16 best=1 (gain 9.504e-14, constraints 0.007499, ingleton 0.007499) top5=[1.0, 1.0, 1.0, 1.0, 1.0] basic_min=-4.77e-15 time=1s
+zyratio dims=(2, 2, 4, 2, 2) restarts=16 best=1 (gain 0.5408, constraints 0.9862, ingleton 0.4454) top5=[1.0, 1.0, 1.0, 1.0, 1.0] basic_min=0.00e+00 time=1s
+zyratio dims=(2, 2, 2, 4, 2) restarts=16 best=1 (gain 8.915e-14, constraints 0.01354, ingleton 0.01354) top5=[1.0, 1.0, 1.0, 1.0, 1.0] basic_min=1.55e-15 time=2s
+zyratio dims=(2, 2, 2, 2, 4) restarts=16 best=1 (gain 7.883e-15, constraints 0.2038, ingleton 0.2038) top5=[1.0, 1.0, 1.0, 1.0, 1.0] basic_min=-1.09e-14 time=1s
+zyratio dims=(16, 2, 2, 2, 2) restarts=16 best=1 (gain 2.132e-14, constraints 1.705e-13, ingleton 1.497e-13) top5=[1.0, 1.0, 1.0, 1.0, 1.0] basic_min=-1.77e-14 time=1s
+zyratio dims=(2, 16, 2, 2, 2) restarts=16 best=1 (gain 4.619e-14, constraints 0.005474, ingleton 0.005474) top5=[1.0, 1.0, 1.0, 1.0, 1.0] basic_min=-9.55e-15 time=1s
+zyratio dims=(2, 2, 16, 2, 2) restarts=16 best=1 (gain 0.002097, constraints 0.006228, ingleton 0.004131) top5=[1.0, 1.0, 1.0, 1.0, 1.0] basic_min=-1.02e-14 time=2s
+zyratio dims=(2, 2, 2, 16, 2) restarts=16 best=1 (gain -5.884e-15, constraints 0.01462, ingleton 0.01462) top5=[1.0, 1.0, 1.0, 1.0, 1.0] basic_min=-5.77e-15 time=2s
+zyratio dims=(2, 2, 2, 2, 16) restarts=16 best=1 (gain 5.995e-15, constraints 0.6666, ingleton 0.6666) top5=[1.0, 1.0, 1.0, 1.0, 1.0] basic_min=-1.80e-14 time=1s
+zyratio dims=(3, 3, 3, 3, 3) restarts=30 best=1 (gain 3.604e-13, constraints 0.8815, ingleton 0.8815) top5=[1.0, 1.0, 1.0, 1.0, 1.0] basic_min=1.24e-14 time=5s
