@@ -7,7 +7,7 @@ import mpmath as mp
 import numpy as np
 
 sys.path.insert(0, __import__("os").path.dirname(__file__))
-from qentropy import INGLETON, LW_CONSTRAINTS, LW_GAIN, MASKS, NAMES, all_basic_rows  # noqa: E402
+from qentropy import BCWW46, INGLETON, LW_CONSTRAINTS, LW_GAIN, MASKS, NAMES, ZY, all_basic_rows  # noqa: E402
 
 
 def entropies_mp(psi, dims):
@@ -52,6 +52,9 @@ def main():
     print("Ingleton      =", mp.nstr(I, 15), "  check C - G - Ingleton =", mp.nstr(C - G - I, 5))
     print("ratio G/C     =", mp.nstr(G / C, 15), "   float64 value was", R["best"]["value"])
     print("min SSA/WM row =", mp.nstr(bmin, 8))
+    tot = sum(s)
+    print("BCWW (4.6) LHS =", mp.nstr(lin(BCWW46), 15), "  /sum(S) =", mp.nstr(lin(BCWW46) / tot, 10), "  (candidate says <= 0)")
+    print("Zhang-Yeung LHS-RHS =", mp.nstr(lin(ZY), 15), "  (classical: <= 0)")
 
 
 if __name__ == "__main__":

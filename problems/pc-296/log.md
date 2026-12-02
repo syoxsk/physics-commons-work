@@ -38,7 +38,7 @@ Times are Europe/Berlin.
 - Both rays: I(A;C|B) = I(B;C|A) = I(A;B|D) = 0, I(C;D) = 0, I(C;AB) = 2, Ingleton = −2
   (computed from the vectors).
 
-### Step B — entropy code and checks (20:30–21:05)
+### Step B — entropy code and checks (from 20:20)
 
 - `code/qentropy.py`: entropy vectors of 5-party pure states (A,B,C,D + purifier E; every 4-party
   mixed state arises this way), analytic gradients; `code/search.py`: L-BFGS-B over states with
@@ -55,7 +55,7 @@ Times are Europe/Berlin.
   realized rays and positive (+2) on some rays of both open classes, as the report says; the same
   holds for the Zhang–Yeung functional and for Ingleton (−2).
 
-### Step B — Linden–Winter trade-off (21:05–21:40)
+### Step B — Linden–Winter trade-off (until about 20:25)
 
 - Identity (found after seeing the first runs, then checked symbolically): with
   C = I(A;C|B) + I(B;C|A) + I(A;B|D) and G = I(C;AB) − I(C;D),
@@ -87,3 +87,44 @@ Times are Europe/Berlin.
   conditionally" — so classically G/C is bounded. The growth above is a quantum effect.
 - Literature status of Conjecture 6 (from the report): open; Majenz 2018 calls his inequality a step
   towards proving it. No refutation found yet.
+
+### Candidate inequalities on optimized states (20:25–20:30)
+
+60 restarts per objective; value = functional / ΣS, positive = violation.
+
+| dims | Zhang–Yeung (max) | BCWW (4.6) (max) |
+|---|---|---|
+| (2,2,2,2,4) | −1.2e-6 | **+0.00619** |
+| (2,2,2,2,8) | −4.0e-7 | **+0.00616** |
+| (3,3,3,3,3) | −2.2e-6 | **+0.00593** |
+| (3,3,3,3,9) | −4.6e-4 | −5.3e-5 (optimizer stuck) |
+
+- Zhang–Yeung: no violation (max ≈ 0 from below), in line with Cadney–Linden–Winter 2012.
+- **BCWW candidate (4.6) is violated.** Re-checked in 50-digit arithmetic: at (2,2,2,2,4) the
+  (4.6) left side is +0.08475 nats with all SSA/WM slacks ≥ 5e-6; at (3,3,3,3,3) +0.07611 nats.
+  Formula and sign convention checked against the paper itself (arXiv:1507.05650, Sec. 4, ineq. (4.6),
+  "≤ 0", 4-party entropies with E the purifier) — matches our transcription.
+- The violating states have Ingleton ≈ −0.09, which suggested a classical mechanism. `code/classical_check.py`:
+  classical distributions (diagonal states) on {0,1}^4 reach (4.6)/ΣS = 0.00599, on {0,1,2}^4 0.00599 —
+  the same as the quantum optimum. So (4.6) fails already classically.
+- **Exact counterexample** (`code/exact_counterexample.py`, sympy): the uniform distribution on the
+  five atoms (A,B,C,D) ∈ {0000, 0001, 0010, 0100, 1011} — i.e. the diagonal 4-qubit state
+  ρ = (1/5)Σ|a⟩⟨a| — gives (4.6) LHS = (9 ln 3 − 14 ln 2)/5 = (1/5)·ln(19683/16384) ≈ +0.036690 > 0.
+  The certificate is the integer comparison 3^9 = 19683 > 2^14 = 16384. So the candidate (4.6) is
+  not a valid inequality for quantum (or even classical) entropies.
+- Side note: the paper's Table 1 prints family 7 with S(CD) = 3; Step A shows that vector is not an
+  extreme ray, while Linden–Winter's ray I (S(CD) = 4) is — a misprint in BCWW Table 1.
+
+### More Linden–Winter ratio runs (δ = 1e-9, 40 restarts)
+
+| dims | max G/C (float64) | C at optimum |
+|---|---|---|
+| (2,2,2,2,8) | 313.2 | 2.0e-9 |
+| (2,2,2,2,16) | 313.9 | 2.1e-9 |
+| (3,3,3,3,3) | 224.1 | 8.4e-9 |
+| (3,3,3,3,9) | 425.6 | 4.0e-9 |
+
+Same behaviour in every dimension where Ingleton can be violated (the value is limited by δ).
+Distance to rays I/II: best (2,2,2,2,8/16) 1/7 and 1/14, (3,3,3,3,3) 0.1265 and 0.0699,
+(3,3,3,3,9) 0.1429 and 0.0721 — all worse than the stabilizer (Ingleton-cone) baseline from
+`code/lp_baseline.py`: 1/9 for ray I, 1/17 for ray II. No progress toward the rays at these sizes.

@@ -42,6 +42,15 @@ def objective(name):
             n = np.linalg.norm(s)
             v = r @ s / n
             return v, r / n - v * s / n**2
+    elif name in ("rayI", "rayII"):
+        # homogeneous distance to the ray: sum of the slacks of the SSA/WM rows that are tight on
+        # the ray, divided by sum(s). It is 0 exactly when s lies on the ray (s in Sigma_4).
+        r = RAY_I if name == "rayI" else RAY_II
+        rows = all_basic_rows()
+        a = rows[np.abs(rows @ r) < 1e-12].sum(axis=0)
+        def f(s):
+            t = s.sum()
+            return -(a @ s) / t, -(a / t - (a @ s) / t**2 * np.ones(15))
     elif name in ("zy", "bcww46"):
         a = ZY if name == "zy" else BCWW46
         def f(s):

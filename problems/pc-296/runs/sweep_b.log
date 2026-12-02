@@ -1,0 +1,12 @@
+lw dims=(2, 2, 2, 2, 8) restarts=40 best=313.225 (gain 9.384e-07, constraints 1.996e-09, ingleton -9.364e-07) top5=[313.225148, 312.884441, 312.11123, 312.023595, 311.993657] basic_min=-5.77e-15 time=35s
+rayI dims=(2, 2, 2, 2, 8) restarts=40 best=-0.142857 (gain 1.137e-08, constraints 7.4e-08, ingleton 6.263e-08) top5=[-0.142857, -0.142857, -0.142857, -0.142857, -0.142857] basic_min=5.24e-11 time=1s
+rayII dims=(2, 2, 2, 2, 8) restarts=40 best=-0.0714287 (gain 5.578e-07, constraints 6.571e-07, ingleton 9.933e-08) top5=[-0.071429, -0.071429, -0.071429, -0.071429, -0.071429] basic_min=1.27e-08 time=1s
+lw dims=(3, 3, 3, 3, 3) restarts=40 best=224.115 (gain 2.117e-06, constraints 8.448e-09, ingleton -2.109e-06) top5=[224.115325, 65.520127, 0.99999, 0.99999, 0.999988] basic_min=3.13e-12 time=5s
+rayI dims=(3, 3, 3, 3, 3) restarts=40 best=-0.126535 (gain 0.4586, constraints 0.4586, ingleton 1.21e-05) top5=[-0.126535, -0.12654, -0.126543, -0.126545, -0.12655] basic_min=2.03e-07 time=1s
+rayII dims=(3, 3, 3, 3, 3) restarts=40 best=-0.069925 (gain 1.099, constraints 1.099, ingleton 1.12e-05) top5=[-0.069925, -0.06993, -0.06993, -0.069931, -0.069935] basic_min=7.98e-08 time=1s
+lw dims=(3, 3, 3, 3, 9) restarts=40 best=425.628 (gain 2.146e-06, constraints 4.042e-09, ingleton -2.142e-06) top5=[425.628367, 411.250738, 404.790696, 371.273424, 363.712547] basic_min=4.17e-13 time=212s
+rayI dims=(3, 3, 3, 3, 9) restarts=40 best=-0.142869 (gain 0.6482, constraints 0.6482, ingleton 5.825e-06) top5=[-0.142869, -0.142895, -0.142903, -0.14293, -0.142936] basic_min=8.62e-08 time=2s
+rayII dims=(3, 3, 3, 3, 9) restarts=40 best=-0.0720677 (gain 0.007507, constraints 0.008683, ingleton 0.001176) top5=[-0.072068, -0.072976, -0.111228, -0.11123, -0.111272] basic_min=2.40e-05 time=2s
+lw dims=(2, 2, 2, 2, 16) restarts=40 best=313.936 (gain 9.609e-07, constraints 2.061e-09, ingleton -9.589e-07) top5=[313.935711, 313.884747, 313.725233, 313.50794, 313.316812] basic_min=-2.66e-15 time=54s
+rayI dims=(2, 2, 2, 2, 16) restarts=40 best=-0.142857 (gain 2.576e-08, constraints 2.844e-07, ingleton 2.586e-07) top5=[-0.142857, -0.142857, -0.142857, -0.142858, -0.142858] basic_min=5.80e-10 time=1s
+rayII dims=(2, 2, 2, 2, 16) restarts=40 best=-0.0714296 (gain 3.146e-06, constraints 3.769e-06, ingleton 6.226e-07) top5=[-0.07143, -0.07143, -0.07143, -0.07143, -0.07143] basic_min=1.28e-07 time=1s

@@ -1,0 +1,8 @@
+zy dims=(2, 2, 2, 2, 4) restarts=60 best=-1.23955e-06 (gain 0.26, constraints 0.7471, ingleton 0.4871) top5=[-1e-06, -2e-06, -2e-06, -3e-06, -3e-06] basic_min=4.10e-08 time=1s
+bcww46 dims=(2, 2, 2, 2, 4) restarts=60 best=0.00618956 (gain 0.3592, constraints 0.2661, ingleton -0.09312) top5=[0.00619, 0.006189, 0.006189, 0.006189, 0.006189] basic_min=4.05e-07 time=2s
+zy dims=(2, 2, 2, 2, 8) restarts=60 best=-4.04798e-07 (gain 0.138, constraints 0.4051, ingleton 0.2671) top5=[-0.0, -1e-06, -1e-06, -1e-06, -1e-06] basic_min=8.11e-08 time=0s
+bcww46 dims=(2, 2, 2, 2, 8) restarts=60 best=0.00616473 (gain 0.3633, constraints 0.2688, ingleton -0.09452) top5=[0.006165, 0.006147, 0.006143, 0.00614, 0.006131] basic_min=6.22e-06 time=1s
+zy dims=(3, 3, 3, 3, 3) restarts=60 best=-2.17586e-06 (gain 1.163e-05, constraints 0.7271, ingleton 0.7271) top5=[-2e-06, -8e-06, -1.1e-05, -1.2e-05, -1.3e-05] basic_min=5.88e-07 time=2s
+bcww46 dims=(3, 3, 3, 3, 3) restarts=60 best=0.00592554 (gain 0.3404, constraints 0.2511, ingleton -0.08924) top5=[0.005926, 0.005877, 0.005874, 0.005845, 2.2e-05] basic_min=2.40e-06 time=1s
+zy dims=(3, 3, 3, 3, 9) restarts=60 best=-0.000462908 (gain 0.4663, constraints 1.224, ingleton 0.7582) top5=[-0.000463, -0.000499, -0.000519, -0.000528, -0.000531] basic_min=1.45e-04 time=1s
+bcww46 dims=(3, 3, 3, 3, 9) restarts=60 best=-5.27722e-05 (gain 0.226, constraints 0.2242, ingleton -0.001815) top5=[-5.3e-05, -0.000184, -0.0002, -0.000215, -0.000221] basic_min=9.18e-05 time=1s
