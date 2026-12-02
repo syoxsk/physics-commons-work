@@ -179,7 +179,7 @@ Distance to rays I/II: best (2,2,2,2,8/16) 1/7 and 1/14, (3,3,3,3,3) 0.1265 and 
   - Sample exact check of Result 1: κ1 = κ2 = κ3 = 100, ε = 1/1000 gives Conjecture-6 LHS = −1.204e-6.
 - Wrote `RESULTS.md` (polished note with statements, proofs, citations and reproduction commands).
 
-### Zhang–Yeung block, hour 1 (21:30–22:00)
+### Zhang–Yeung block, hour 1 (21:30–21:45)
 
 - Code check (theorem): Zhang–Yeung holds for all classical distributions. `code/classical_zy.py`:
   max ZY/ΣS over optimized distributions = 1.2e-16 ({0,1}^4, 30 restarts) and −1.1e-15 ({0,1,2}^4) ✓.
@@ -214,3 +214,15 @@ Distance to rays I/II: best (2,2,2,2,8/16) 1/7 and 1/14, (3,3,3,3,3) 0.1265 and 
 
   At (4,4,4,4,4) the optimizer reaches exactly the stabilizer value for ray I (Ingleton ≈ 0 at the
   optimum) but never goes below it; ray II stays above its baseline. No sign of approach.
+- Structured starts (21:45–22:05): Zhang–Yeung from Ingleton-violating optima ((4.6) and LW-ratio
+  optima at (2,2,2,2,4), noise 0.05/0.2/0.5, 10 restarts each): max ZY/ΣS between −9e-15 and
+  +3.6e-15 (rounding level, below the 1e-6 threshold) — no violation. At (4,4,4,4,4) starting from
+  the ray-I optimum (noise 0.02/0.1/0.3): ZY max ≈ −3e-13; distance to ray I stays exactly 1/9.
+  (Three runs failed: an old result file without stored state.)
+- Problem with the ZY/ΣS objective: its maximum 0 is attained by trivial states where both sides
+  vanish, which attract the optimizer. New objective `zyratio` = 2I(C;D)/[I(A;B) + I(A;CD) +
+  3I(C;D|A) + I(C;D|B) + δ]; a violation means a value > 1. First test: max = 1 (saturation, not
+  exceeded) at (2,2,2,2,4) and (3,3,3,3,3).
+
+Plan for hour 2 (22:30–23:30): `zyratio` over all placements and larger dimensions, report the
+maximum with full digits; verify anything > 1 + 1e-6 in 50 digits; update README/RESULTS.

@@ -1,0 +1,6 @@
+zy dims=(4, 4, 4, 4, 4) restarts=6 best=-3.89019e-13 (gain 1.345, constraints 2.804, ingleton 1.46) top5=[-0.0, -0.0, -0.0, -0.0, -0.0] basic_min=5.81e-14 time=7s
+rayI dims=(4, 4, 4, 4, 4) restarts=6 best=-0.111111 (gain 0.6931, constraints 0.6931, ingleton 4.614e-13) top5=[-0.111111, -0.111111, -0.111111, -0.111111, -0.111111] basic_min=-8.88e-16 time=1s
+zy dims=(4, 4, 4, 4, 4) restarts=6 best=-2.53205e-13 (gain 1.214, constraints 2.373, ingleton 1.159) top5=[-0.0, -0.0, -0.0, -0.0, -0.0] basic_min=7.46e-14 time=6s
+rayI dims=(4, 4, 4, 4, 4) restarts=6 best=-0.111111 (gain 0.6931, constraints 0.6931, ingleton 8.149e-14) top5=[-0.111111, -0.111111, -0.111111, -0.111111, -0.111111] basic_min=1.07e-14 time=1s
+zy dims=(4, 4, 4, 4, 4) restarts=6 best=-3.59396e-13 (gain 1.2, constraints 2.219, ingleton 1.019) top5=[-0.0, -0.0, -0.0, -0.0, -0.0] basic_min=5.56e-14 time=5s
+rayI dims=(4, 4, 4, 4, 4) restarts=6 best=-0.111111 (gain 0.6931, constraints 0.6931, ingleton 4.94e-13) top5=[-0.111111, -0.111111, -0.111111, -0.111111, -0.111111] basic_min=9.55e-15 time=1s

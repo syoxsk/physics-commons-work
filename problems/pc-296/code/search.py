@@ -18,7 +18,7 @@ import numpy as np
 from scipy.optimize import minimize
 
 from qentropy import (BCWW46, INGLETON, LW_CONSTRAINTS, LW_GAIN, RAY_I, RAY_II, ZY,
-                      Purified, all_basic_rows)
+                      Purified, all_basic_rows, mi)
 
 import os
 DELTA = float(os.environ.get("LW_DELTA", "1e-9"))
@@ -51,6 +51,15 @@ def objective(name):
         def f(s):
             t = s.sum()
             return -(a @ s) / t, -(a / t - (a @ s) / t**2 * np.ones(15))
+    elif name == "zyratio":
+        # 2 I(C;D) / [I(A;B) + I(A;CD) + 3 I(C;D|A) + I(C;D|B) + delta]; > 1 means a ZY violation.
+        # Unlike ZY/sum(S), this is not maximized by trivial states where both sides vanish.
+        num_c = 2 * mi("C", "D")
+        den_c = mi("A", "B") + mi("A", "CD") + 3 * mi("C", "D", "A") + mi("C", "D", "B")
+        def f(s):
+            den = den_c @ s + DELTA
+            num = num_c @ s
+            return num / den, num_c / den - num / den**2 * den_c
     elif name in ("zy", "bcww46"):
         a = ZY if name == "zy" else BCWW46
         def f(s):

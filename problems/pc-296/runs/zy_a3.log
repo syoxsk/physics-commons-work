@@ -1,0 +1,27 @@
+zy dims=(2, 2, 2, 2, 4) restarts=10 best=3.63521e-15 (gain 9.881e-15, constraints 0.1867, ingleton 0.1867) top5=[0.0, 0.0, -0.0, -0.0, -0.0] basic_min=-1.50e-14 time=1s
+zy dims=(2, 2, 2, 2, 4) restarts=10 best=-3.32692e-15 (gain 0.1327, constraints 0.2331, ingleton 0.1004) top5=[-0.0, -0.0, -0.0, -0.0, -0.0] basic_min=0.00e+00 time=3s
+zy dims=(2, 2, 2, 2, 4) restarts=10 best=-9.06516e-15 (gain 0.09485, constraints 0.2952, ingleton 0.2003) top5=[-0.0, -0.0, -0.0, -0.0, -0.0] basic_min=-3.33e-16 time=3s
+zy dims=(2, 2, 2, 2, 4) restarts=10 best=-1.78987e-16 (gain 0.2935, constraints 0.8719, ingleton 0.5784) top5=[-0.0, -0.0, -0.0, -0.0, -0.0] basic_min=-1.11e-15 time=2s
+zy dims=(2, 2, 2, 2, 4) restarts=10 best=-1.96934e-16 (gain 0.04682, constraints 0.1656, ingleton 0.1187) top5=[-0.0, -0.0, -0.0, -0.0, -0.0] basic_min=-1.11e-16 time=2s
+zy dims=(2, 2, 2, 2, 4) restarts=10 best=2.28628e-17 (gain 0.2116, constraints 0.7004, ingleton 0.4889) top5=[0.0, -0.0, -0.0, -0.0, -0.0] basic_min=-4.88e-15 time=1s
+Traceback (most recent call last):
+  File "/home/claude/physics-commons-work/problems/pc-296/runs/../code/search.py", line 112, in <module>
+    R = run(obj, dims, restarts, seed, maxiter)
+  File "/home/claude/physics-commons-work/problems/pc-296/runs/../code/search.py", line 83, in run
+    init_x = np.array(json.load(open(os.environ["INIT_FROM"]))["best"]["x"])
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+KeyError: 'x'
+Traceback (most recent call last):
+  File "/home/claude/physics-commons-work/problems/pc-296/runs/../code/search.py", line 112, in <module>
+    R = run(obj, dims, restarts, seed, maxiter)
+  File "/home/claude/physics-commons-work/problems/pc-296/runs/../code/search.py", line 83, in run
+    init_x = np.array(json.load(open(os.environ["INIT_FROM"]))["best"]["x"])
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+KeyError: 'x'
+Traceback (most recent call last):
+  File "/home/claude/physics-commons-work/problems/pc-296/runs/../code/search.py", line 112, in <module>
+    R = run(obj, dims, restarts, seed, maxiter)
+  File "/home/claude/physics-commons-work/problems/pc-296/runs/../code/search.py", line 83, in run
+    init_x = np.array(json.load(open(os.environ["INIT_FROM"]))["best"]["x"])
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+KeyError: 'x'
