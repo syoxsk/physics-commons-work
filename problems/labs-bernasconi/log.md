@@ -27,3 +27,32 @@ Times are Europe/Berlin.
   with Var(E) ≈ Σ 2(n−k)² ≈ 2n³/3, std ≈ 9,880; F ≈ 1.
   Measured: E = 151,027 (+1.26 σ, consistent), F = 277729/302054 ≈ 0.919, checker milestone L0, score 0, valid.
   Checker and submission format work.
+
+- 13:40 Wrote `code/labs.c` (our own C solver): memetic search with tabu search, free and
+  skew-symmetric modes. Verified the incremental energy against direct computation after
+  2000 random moves (n = 101, 451, 527; both modes) — all ok; in skew mode all odd C_k stay 0
+  (theorem for skew-symmetric sequences). Sanity: reproduces the Barker optima E = 6 (n = 13)
+  and E = 5 (n = 11).
+- Speed prediction for skew mode with only even k evaluated: cost per step halves, so
+  generations per second should double. Measured: 2.7 vs 1.4 generations/s (×1.9). Consistent.
+- Calibration at n = 527 (single seeds; differences between single runs are NOT significant):
+
+  | run | mode | time | best E | F |
+  |---|---|---|---|---|
+  | cal_free | free tabu, iterfac 8 | 240 s | 27671 | 5.018 |
+  | cal_skew | skew tabu, iterfac 8 | 240 s | 26039 | 5.333 |
+  | sk_i8 | skew tabu, even-k, iterfac 8 | 300 s | 25735 | 5.396 |
+  | sk_i32 | skew tabu, even-k, iterfac 32 | 300 s | 26399 | 5.260 |
+
+- 13:55 Read the abstracts (method prose only) of arXiv:2607.09688 and arXiv:2409.07222: both
+  search skew-symmetric spaces first and refine in the full space; 2607.09688 uses parallel
+  self-avoiding walks plus Thompson sampling over partitions of the search space; both use GPUs.
+- Added a self-avoiding walk (best unvisited neighbour, visited set via 64-bit Zobrist hashes),
+  written by us from that idea.
+
+  | run | mode | time | best E | F |
+  |---|---|---|---|---|
+  | saw20k | skew SAW, walk 20000, P = 8 | 300 s | 24223 | 5.733 |
+  | saw100k | skew SAW, walk 100000, P = 8 | 300 s | 24759 | 5.609 |
+
+  Target for milestone L1 at n = 527: F ≥ 7, i.e. E ≤ 19837; record E = 19343.
